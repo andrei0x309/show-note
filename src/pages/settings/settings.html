@@ -1,0 +1,87 @@
+<ion-header>
+  <ion-navbar>
+    <button ion-button menuToggle>
+      <ion-icon name="menu"></ion-icon>
+    </button>
+    <ion-title>Show Note - Settings</ion-title>
+  </ion-navbar>
+</ion-header>
+
+<ion-content>
+
+        <ion-list>
+    <ion-item>
+    <ion-label>Phone display tais awake when showing note.</ion-label>
+    <ion-checkbox color="dark" checked="true"></ion-checkbox>
+  </ion-item>
+
+  <ion-item>
+    <ion-label>Display title note when showing note.</ion-label>
+    <ion-checkbox color="dark" checked="true"></ion-checkbox>
+  </ion-item>
+
+  <ion-item>
+    <ion-label>Display page title when showing note.</ion-label>
+    <ion-checkbox color="dark" checked="true"></ion-checkbox>
+  </ion-item>
+</ion-list>
+
+    
+
+    <ion-list radio-group>
+      <ion-list-header>
+        Text orientation when showing note.
+      </ion-list-header>
+    
+      <ion-item>
+        <ion-label>Portrait</ion-label>
+        <ion-radio checked="1" value="go"></ion-radio>
+      </ion-item>
+    
+      <ion-item>
+        <ion-label>Landscape</ion-label>
+        <ion-radio value="2"></ion-radio>
+      </ion-item>
+    
+    </ion-list>
+
+
+  <ion-list radio-group>
+    <ion-list-header>
+      Show Note Text Size
+    </ion-list-header>
+  
+    <ion-item>
+      <ion-label>Normal</ion-label>
+      <ion-radio checked="1" value="go"></ion-radio>
+    </ion-item>
+  
+    <ion-item>
+      <ion-label>Large</ion-label>
+      <ion-radio value="2"></ion-radio>
+    </ion-item>
+  
+    <ion-item>
+      <ion-label>Ver Large</ion-label>
+      <ion-radio value="3" ></ion-radio>
+    </ion-item>
+  </ion-list>
+
+
+ <!--
+  <ion-list>
+    <button ion-item *ngFor="let item of items" (click)="itemTapped($event, item)">
+      <ion-icon [name]="item.icon" item-start></ion-icon>
+      {{item.title}}
+      <div class="item-note" item-end>
+        {{item.note}}
+      </div>
+    </button>
+  </ion-list>
+  <div *ngIf="selectedItem" padding>
+    You navigated here from <b>{{selectedItem.title}}</b>
+  </div>
+-->
+
+
+</ion-content>

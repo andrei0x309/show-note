@@ -1,0 +1,47 @@
+page-edit-note {
+
+    .success{
+        color: #0a7521!important;
+    }
+
+    .error{
+        color: #aa2a09!important;
+    }
+
+    .spinner {
+        position: relative;
+        display: inline-block;
+      
+        width: 24px;
+        height: 24px;
+      
+        border-radius: 50%;
+        border: 3px solid rgba(255, 255, 255, .3);
+        border-top-color: #d35400;
+      
+        animation: spin 1s linear infinite;
+      }
+      
+      @keyframes spin {
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+    
+      .fadeMe {
+        animation:fadeIn 1s linear;
+      }
+      
+      @keyframes fadeIn {
+        0% {
+          opacity:0
+        }
+        100% {
+          opacity:1;
+        }
+      }
+      
+    
+
+}
+

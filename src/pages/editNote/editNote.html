@@ -1,0 +1,47 @@
+<ion-header>
+  <ion-navbar>
+    <button ion-button menuToggle>
+      <ion-icon name="menu"></ion-icon>
+    </button>
+    <ion-title>Add Note</ion-title>
+  </ion-navbar>
+</ion-header>
+
+<ion-content padding>
+  <h3>Edit Note Note id {{ note.id }}</h3>
+
+  <ion-list>
+
+    <ion-item>
+      <ion-label fixed>Note Title</ion-label>
+      <ion-input [(ngModel)]="note.title" ngControl="title" type="text" placeholder="Your note title" value=""></ion-input>
+    </ion-item>
+  
+    <ion-item>
+        <ion-label fixed>Note Body</ion-label>
+      <ion-textarea [(ngModel)]="note.message" ngControl="message" placeholder="Your note body"></ion-textarea>
+    </ion-item>
+    <ion-item  *ngIf="showAddMsg" class="fadeMe">
+     <p [innerHTML]="MsgObj[0]" [class]="MsgObj[1]" ></p>
+  </ion-item>
+    <ion-item>
+        <button [disabled]="showAddSpiner" (click)="addNoteMth()" ion-button primary>
+          <!-- <span *ngIf="showAddSpiner" class="spinner"> </span> Too fast no sense in showing it -->
+          Add This Note</button>
+    </ion-item>
+
+    <ion-item>
+      <button *ngIf="showClearAll" (click)="showClearAll = !showClearAll; showConfirmClearAll = !showConfirmClearAll" ion-button primary>I want to clear all my notes</button>
+      <ion-item *ngIf="showConfirmClearAll">
+        <ion-item>Are you sure?</ion-item>
+        <ion-item>
+        <button (click)="showClearAll = !showClearAll; showConfirmClearAll = !showConfirmClearAll" ion-button primary>Cancel</button>
+        <button (click)="showClearAll = !showClearAll; showConfirmClearAll = !showConfirmClearAll;sureClearNotes()" ion-button primary>Clear Notes</button>
+      </ion-item>
+     </ion-item>
+   </ion-item>
+
+
+  </ion-list>
+
+</ion-content>

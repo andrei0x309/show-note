@@ -2,28 +2,41 @@ import { BrowserModule } from '@angular/platform-browser';
 import { ErrorHandler, NgModule } from '@angular/core';
 import { IonicApp, IonicErrorHandler, IonicModule } from 'ionic-angular';
 
-import { MyApp } from './app.component';
+import { IonicStorageModule } from '@ionic/storage';
+
+import { ShowNoteApp } from './app.component';
 import { HomePage } from '../pages/home/home';
-import { ListPage } from '../pages/list/list';
+import { AddNotePage } from '../pages/addNote/addNote';
+import { EditNotePage } from '../pages/editNote/editNote';
+import { SettingsPage } from '../pages/settings/settings';
 
 import { StatusBar } from '@ionic-native/status-bar';
 import { SplashScreen } from '@ionic-native/splash-screen';
 
+import { PageFilterPipe } from '../pipes/menuPagePipe';
+
+
 @NgModule({
   declarations: [
-    MyApp,
+    ShowNoteApp,
     HomePage,
-    ListPage
+    SettingsPage,
+    AddNotePage,
+    EditNotePage,
+    PageFilterPipe
   ],
   imports: [
     BrowserModule,
-    IonicModule.forRoot(MyApp),
+    IonicModule.forRoot(ShowNoteApp),
+    IonicStorageModule.forRoot()
   ],
   bootstrap: [IonicApp],
   entryComponents: [
-    MyApp,
+    ShowNoteApp,
     HomePage,
-    ListPage
+    SettingsPage,
+    AddNotePage,
+    EditNotePage
   ],
   providers: [
     StatusBar,
