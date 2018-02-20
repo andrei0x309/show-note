@@ -10,7 +10,7 @@ import { HomePage } from '../pages/home/home';
 import { AddNotePage } from '../pages/addNote/addNote';
 import { SettingsPage } from '../pages/settings/settings';
 import { EditNotePage } from '../pages/editNote/editNote';
-import { ShowNotePage } from '../pages/showNote/ShowNote';
+import { ShowNotePage } from '../pages/showNote/showNote';
 
 
 @Component({

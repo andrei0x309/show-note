@@ -21,7 +21,7 @@ export class EditNotePage {
   showAddMsg: boolean = false;
 
 
-  noteIdInvalid = false;
+  noteIdInvalid: boolean = false;
 
 
   passedObject = this.navParams.get('passedObject');
@@ -39,9 +39,15 @@ export class EditNotePage {
       private alertCtrl: AlertController,
        public loadingCtrl: LoadingController) {
 
-        console.log(this.passedObject);
+        let noteId = 'note'+this.passedObject;
 
-
+        this.storage.get(noteId).then(
+         // Got Note
+          note => {
+            this.note = note;
+          }).catch( _ => {
+          this.noteIdInvalid = true;
+        });
 
   }
 
@@ -61,7 +67,7 @@ export class EditNotePage {
 
 
 
-  addNoteMth() {
+  editNote() {
     this.showAddSpiner = true;
 
     if (this.note.title.length == 0 || this.note.message.length == 0) {
@@ -71,29 +77,19 @@ export class EditNotePage {
       this.presentMsg()
 
     } else {
-
-      this.storage.keys().then(keys => {
-        let lastNote = keys.filter(k => k.indexOf('note') !== -1).slice(-1);
-        if (lastNote.length > 0) {
-          this.storage.get(lastNote[0]).then(n => {
-            this.note.id = n.id + 1;
-            this.storage.set('note' + this.note.id, { id:this.note.id, title:this.note.title, message:this.note.message });
-            console.log(n);
-          }).catch(_ => console.log('fail to get key'));
-        } else {
-          this.note.id = 1;
-          this.storage.set('note' + this.note.id, { id:this.note.id, title:this.note.title, message:this.note.message });
-        }
-        this.showAddSpiner = false
-        this.MsgObj[0] = "Your note was added.";
-        this.MsgObj[1] = "success";
-        this.presentMsg()
-
+      let noteId = 'note'+this.note.id;
+      this.storage.set(noteId, this.note).then( _ =>{
+      this.MsgObj[0] = "Your edit was saved.";
+      this.MsgObj[1] = "success";
+      this.presentMsg()
+      this.showAddSpiner = false
+      } ).catch( _ => {
+      this.MsgObj[0] = "There was an error saving your edit.";
+      this.MsgObj[1] = "error";
+      this.presentMsg()
+      this.showAddSpiner = false
       });
-
-      console.log(this.note.message);
-      console.log(this.note.title);
-      console.log("triggerd");
+       
     }
   }
 
