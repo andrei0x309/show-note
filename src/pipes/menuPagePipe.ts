@@ -7,7 +7,7 @@ import { Pipe, PipeTransform } from '@angular/core';
 export class PageFilterPipe implements PipeTransform {
     transform(items: any[], filter: String[]): any {
         
-        console.log(items);
+        //console.log(items);
         
         if (!items || !filter) {
             return items;

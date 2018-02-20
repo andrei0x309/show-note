@@ -1,5 +1,10 @@
 import { Component } from '@angular/core';
 import { NavController, NavParams } from 'ionic-angular';
+import { Storage } from '@ionic/storage';
+import { AlertController } from 'ionic-angular';
+import { LoadingController } from 'ionic-angular';
+
+
 
 @Component({
   selector: 'page-list',
@@ -10,7 +15,8 @@ export class SettingsPage {
   icons: string[];
   items: Array<{title: string, note: string, icon: string}>;
 
-  constructor(public navCtrl: NavController, public navParams: NavParams) {
+  constructor(public navCtrl: NavController, public navParams: NavParams,
+    private storage: Storage, private alertCtrl: AlertController, public loadingCtrl: LoadingController) {
     // If we navigated to this page, we will have an item available as a nav param
     this.selectedItem = navParams.get('item');
 
