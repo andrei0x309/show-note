@@ -4,6 +4,10 @@ import { Storage } from '@ionic/storage';
 import { AlertController } from 'ionic-angular';
 import { LoadingController } from 'ionic-angular';
 
+// Import note Interface 
+import { NoteEntity } from '../../interfaces/NoteEntity';
+
+
 @Component({
   selector: 'page-add-note',
   templateUrl: 'addNote.html'
@@ -17,7 +21,7 @@ export class AddNotePage {
 
   MsgObj: Array<String> = ["", "", ""];
 
-  note = {
+  note: NoteEntity = {
     id: 0,
     title: '',
     message: ''

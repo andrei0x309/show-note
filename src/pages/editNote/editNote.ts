@@ -5,6 +5,10 @@ import { AlertController } from 'ionic-angular';
 import { LoadingController } from 'ionic-angular';
 import { NavParams } from 'ionic-angular';
 
+
+// Import note Interface 
+import { NoteEntity } from '../../interfaces/NoteEntity';
+
 @Component({
   selector: 'page-edit-note',
   templateUrl: 'editNote.html'
@@ -23,7 +27,7 @@ export class EditNotePage {
   passedObject = this.navParams.get('passedObject');
   MsgObj: Array<String> = ["", "", ""];
 
-  private note = {
+  note: NoteEntity = {
     id: 0,
     title: '',
     message: ''

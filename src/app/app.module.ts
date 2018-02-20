@@ -9,6 +9,7 @@ import { HomePage } from '../pages/home/home';
 import { AddNotePage } from '../pages/addNote/addNote';
 import { EditNotePage } from '../pages/editNote/editNote';
 import { SettingsPage } from '../pages/settings/settings';
+import { ShowNotePage } from '../pages/showNote/showNote';
 
 import { StatusBar } from '@ionic-native/status-bar';
 import { SplashScreen } from '@ionic-native/splash-screen';
@@ -23,6 +24,7 @@ import { PageFilterPipe } from '../pipes/menuPagePipe';
     SettingsPage,
     AddNotePage,
     EditNotePage,
+    ShowNotePage,
     PageFilterPipe
   ],
   imports: [
@@ -36,7 +38,8 @@ import { PageFilterPipe } from '../pipes/menuPagePipe';
     HomePage,
     SettingsPage,
     AddNotePage,
-    EditNotePage
+    EditNotePage,
+    ShowNotePage,
   ],
   providers: [
     StatusBar,

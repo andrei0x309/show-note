@@ -1,6 +1,9 @@
 import { Component } from '@angular/core';
 import { NavController, NavParams } from 'ionic-angular';
 
+// Import note Interface 
+import { NoteEntity } from '../../interfaces/NoteEntity';
+
 @Component({
   selector: 'page-show-note',
   templateUrl: 'showNote.html'
@@ -19,7 +22,7 @@ export class ShowNotePage {
     this.selectedItem = navParams.get('item');
  
 
-    
+
 
   }
  /*

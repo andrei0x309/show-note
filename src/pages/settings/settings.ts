@@ -7,7 +7,7 @@ import { LoadingController } from 'ionic-angular';
 
 
 @Component({
-  selector: 'page-list',
+  selector: 'page-settings',
   templateUrl: 'settings.html'
 })
 export class SettingsPage {

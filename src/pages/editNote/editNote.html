@@ -27,20 +27,10 @@
     <ion-item>
         <button [disabled]="showAddSpiner" (click)="addNoteMth()" ion-button primary>
           <!-- <span *ngIf="showAddSpiner" class="spinner"> </span> Too fast no sense in showing it -->
-          Add This Note</button>
+         Edit Note</button>
     </ion-item>
 
-    <ion-item>
-      <button *ngIf="showClearAll" (click)="showClearAll = !showClearAll; showConfirmClearAll = !showConfirmClearAll" ion-button primary>I want to clear all my notes</button>
-      <ion-item *ngIf="showConfirmClearAll">
-        <ion-item>Are you sure?</ion-item>
-        <ion-item>
-        <button (click)="showClearAll = !showClearAll; showConfirmClearAll = !showConfirmClearAll" ion-button primary>Cancel</button>
-        <button (click)="showClearAll = !showClearAll; showConfirmClearAll = !showConfirmClearAll;sureClearNotes()" ion-button primary>Clear Notes</button>
-      </ion-item>
-     </ion-item>
-   </ion-item>
-
+ 
 
   </ion-list>
 
