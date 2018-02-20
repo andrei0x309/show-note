@@ -27,9 +27,13 @@
     <ion-item>
         <button [disabled]="showAddSpiner" (click)="editNote()" ion-button primary>
           <!-- <span *ngIf="showAddSpiner" class="spinner"> </span> Too fast no sense in showing it -->
-         Save</button>
+          <ion-icon name="done-all"></ion-icon> &nbsp; Save</button>
     </ion-item>
-
+    <ion-item>
+      <button [disabled]="showAddSpiner" (click)="backNotes()" ion-button primary>
+        <ion-icon name="arrow-round-back"></ion-icon> &nbsp; Back to notes</button>
+   </ion-item>
+   
  
 
   </ion-list>

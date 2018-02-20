@@ -4,6 +4,8 @@ import { Storage } from '@ionic/storage';
 import { AlertController } from 'ionic-angular';
 import { LoadingController } from 'ionic-angular';
 
+//Interface
+import { SettingsObj } from '../../interfaces/SettingsInterface'
 
 
 @Component({

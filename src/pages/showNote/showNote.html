@@ -3,13 +3,22 @@
     <button ion-button menuToggle>
       <ion-icon name="menu"></ion-icon>
     </button>
-    <ion-title>List</ion-title>
+    <ion-title></ion-title>
   </ion-navbar>
 </ion-header>
 
-<ion-content>
+<ion-content center text-center>
+  
+  <ion-grid class="note-text-size-normal">
+    <ion-row center>
+      <ion-col col-12>  <div class="note-title-portrait">{{ note.title }}</div></ion-col>
+    </ion-row>
+    <ion-row center>
+      <ion-col col-12> <div class="note-body-portrait">{{ note.message }}</div></ion-col>
+    </ion-row>
+  </ion-grid>
+
+
  
-  <div *ngIf="selectedItem" padding>
-    You navigated here from <b>{{selectedItem.title}}</b>
-  </div>
+
 </ion-content>

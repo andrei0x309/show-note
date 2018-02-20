@@ -1,8 +1,7 @@
 import { Component } from '@angular/core';
 import { NavController } from 'ionic-angular';
 import { Storage } from '@ionic/storage';
-import { AlertController } from 'ionic-angular';
-import { LoadingController } from 'ionic-angular';
+import { Events } from 'ionic-angular';
 import { NavParams } from 'ionic-angular';
 
 
@@ -25,6 +24,7 @@ export class EditNotePage {
 
 
   passedObject = this.navParams.get('passedObject');
+  backNotes = _ => this.events.publish('page:open', 0, 'page');
   MsgObj: Array<String> = ["", "", ""];
 
   note: NoteEntity = {
@@ -36,8 +36,7 @@ export class EditNotePage {
   constructor(private navParams:NavParams,
     public navCtrl: NavController,
      private storage: Storage,
-      private alertCtrl: AlertController,
-       public loadingCtrl: LoadingController) {
+     private events: Events) {
 
         let noteId = 'note'+this.passedObject;
 
@@ -65,7 +64,8 @@ export class EditNotePage {
   }
 
 
-
+  
+  
 
   editNote() {
     this.showAddSpiner = true;

@@ -3,6 +3,7 @@ import { NavController } from 'ionic-angular';
 import { Storage } from '@ionic/storage';
 import { AlertController } from 'ionic-angular';
 import { LoadingController } from 'ionic-angular';
+import { Events } from 'ionic-angular';
 
 // Import note Interface 
 import { NoteEntity } from '../../interfaces/NoteEntity';
@@ -27,9 +28,18 @@ export class AddNotePage {
     message: ''
   };
 
-  constructor(public navCtrl: NavController, private storage: Storage, private alertCtrl: AlertController, public loadingCtrl: LoadingController) {
+  constructor(public navCtrl: NavController,
+     private storage: Storage,
+      private alertCtrl: AlertController,
+       public loadingCtrl: LoadingController,
+      private events: Events) {
 
   }
+
+  backToNotes(){
+    this.events.publish('page:open', 0, 'page');
+}
+
 
   presentAlert() {
     let alert = this.alertCtrl.create({
