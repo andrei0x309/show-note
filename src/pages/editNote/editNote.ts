@@ -3,6 +3,7 @@ import { NavController } from 'ionic-angular';
 import { Storage } from '@ionic/storage';
 import { AlertController } from 'ionic-angular';
 import { LoadingController } from 'ionic-angular';
+import { NavParams } from 'ionic-angular';
 
 @Component({
   selector: 'page-edit-note',
@@ -15,26 +16,32 @@ export class EditNotePage {
   showAddSpiner: boolean = false;
   showAddMsg: boolean = false;
 
+
+  noteIdInvalid = false;
+
+
+  passedObject = this.navParams.get('passedObject');
   MsgObj: Array<String> = ["", "", ""];
 
-  note = {
+  private note = {
     id: 0,
     title: '',
     message: ''
   };
 
-  constructor(public navCtrl: NavController, private storage: Storage, private alertCtrl: AlertController, public loadingCtrl: LoadingController) {
+  constructor(private navParams:NavParams,
+    public navCtrl: NavController,
+     private storage: Storage,
+      private alertCtrl: AlertController,
+       public loadingCtrl: LoadingController) {
+
+        console.log(this.passedObject);
+
+
 
   }
 
-  presentAlert() {
-    let alert = this.alertCtrl.create({
-      title: 'Success',
-      subTitle: 'All og your notes have been deleted',
-      buttons: ['Dismiss']
-    });
-    alert.present();
-  }
+ 
 
   presentMsg() {
     this.MsgObj[2] = "x";
@@ -49,17 +56,6 @@ export class EditNotePage {
 
 
 
-  sureClearNotes() {
-    this.storage.keys().then(keys => {
-      keys.forEach(key => {
-        this.storage.remove(key)
-      });
-      this.presentAlert()
-    });
-
-
-
-  }
 
   addNoteMth() {
     this.showAddSpiner = true;
@@ -73,11 +69,8 @@ export class EditNotePage {
     } else {
 
       this.storage.keys().then(keys => {
-        console.log(keys);
         let lastNote = keys.filter(k => k.indexOf('note') !== -1).slice(-1);
-        console.log(lastNote.length);
         if (lastNote.length > 0) {
-          console.log(lastNote[0]);
           this.storage.get(lastNote[0]).then(n => {
             this.note.id = n.id + 1;
             this.storage.set('note' + this.note.id, { id:this.note.id, title:this.note.title, message:this.note.message });

@@ -4,13 +4,17 @@ import { Storage } from '@ionic/storage';
 import { AlertController } from 'ionic-angular';
 import { Events } from 'ionic-angular';
 
+// Import note Interface 
+import { NoteEntity } from '../../interfaces/NoteEntity';
+
+
 @Component({
   selector: 'page-home',
   templateUrl: 'home.html'
 })
 export class HomePage {
 
-  items: Array<Object> = [];
+  items: Array<NoteEntity> = [];
   noNotes: boolean = false;
 
   
@@ -34,6 +38,17 @@ export class HomePage {
 
   }
 
+  openAddNote(){
+    this.events.publish('page:open', 1, 'page');
+  }
+
+  openEditNote(id: number){
+    this.events.publish('page:open', id, 'edit-note');
+  }
+
+ openShowNote(id: number){
+    this.events.publish('page:open', id, 'show-note');
+  }
 
   deleteNote(noteid: number ) {
     
@@ -67,7 +82,10 @@ export class HomePage {
   }
 
 
+
+
   doInfinite(infiniteScroll) {
+    /*
     console.log('Begin async operation');
     infiniteScroll.complete();
     
@@ -79,8 +97,10 @@ export class HomePage {
       console.log('Async operation has ended');
       infiniteScroll.complete();
     }, 500);
+   */
   }
 
 
 
 }
+

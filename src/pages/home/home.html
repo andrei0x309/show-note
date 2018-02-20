@@ -11,7 +11,7 @@
 
 <ion-item *ngIf="noNotes; else elseBlock">
 <h3>You have no notes yet.</h3>
-<button ion-button primary (click)="events.publish('page:open', 1, 'page')" ><ion-icon name="add"></ion-icon>&nbsp;&nbsp;Add a note</button>
+<button ion-button primary (click)="openAddNote()" ><ion-icon name="add"></ion-icon>&nbsp;&nbsp;Add a note</button>
 </ion-item>
 
 <ng-template #elseBlock>
@@ -34,10 +34,10 @@
     
       <ion-row>
         <ion-col>
-          <button ion-button primary><ion-icon name="eye"></ion-icon>&nbsp;&nbsp;Show</button>
+          <button (click)="openShowNote(i.id)" ion-button primary><ion-icon name="eye"></ion-icon>&nbsp;&nbsp;Show</button>
         </ion-col>
         <ion-col>
-          <button ion-button primary><ion-icon name="create"></ion-icon>&nbsp;&nbsp;Edit</button>
+          <button (click)="openEditNote(i.id)" ion-button primary><ion-icon name="create"></ion-icon>&nbsp;&nbsp;Edit</button>
         </ion-col>
         <ion-col center text-center>
           <button (click)="deleteNote(i.id)" ion-button primary class="danger"><ion-icon name="trash"></ion-icon>&nbsp;&nbsp;Delete</button>
