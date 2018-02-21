@@ -4,6 +4,7 @@ import { Component } from '@angular/core';
 import { NavController, NavParams } from 'ionic-angular';
 import { Storage } from '@ionic/storage';
 import { ScreenOrientation } from '@ionic-native/screen-orientation';
+import { Insomnia } from '@ionic-native/insomnia';
 
 
 // Import note Interface 
@@ -25,11 +26,20 @@ export class ShowNotePage {
 
   
   phoneOnlyConstructor = (): void => {
-  //this.screenOrientation.lock(this.screenOrientation.ORIENTATIONS.LANDSCAPE);
+  this.screenOrientation.lock(this.selectedOrientation[this.settings.noteOrientation]);
+   
+  if (this.settings.phoneAwake){
+    this.insomnia.keepAwake();
   }
 
+  
 
-
+  }
+ 
+ private selectedOrientation = { 1:this.screenOrientation.ORIENTATIONS.PORTRAIT, 2:this.screenOrientation.ORIENTATIONS.LANDSCAPE  };
+ private textSizeItems =  { 1:'note-text-size-normal', 2:'note-text-size-large' , 3:'note-text-size-vlarge'  } ;
+ textSizeClass: string = 'note-text-size-normal';
+ displayTitle: boolean = true;
 
  settings: SettingsObj;
 
@@ -42,16 +52,22 @@ export class ShowNotePage {
   constructor(public navCtrl: NavController,
      public navParams: NavParams,
      private storage: Storage,
-     //public screenOrientation: ScreenOrientation,
+     public screenOrientation: ScreenOrientation,
+     private insomnia: Insomnia, 
      private settingsService: SettingsService) {
-      
+      // First get the defalut Settings
+      this.settings = this.settingsService.giveDefaultSertvice();
+      // Only works on phone ( comment when testing only as web app)
+      this.phoneOnlyConstructor();
+     // Get the setings from storage
       this.storage.get('settings').then( sOb => {
         this.settings = sOb;
-      } ).catch( () => {
-        this.settings = this.settingsService.giveDefaultSertvice();
-      });
+        this.textSizeClass = this.textSizeItems[this.settings.textSize];
+        
 
-      //this.phoneOnlyConstructor();
+      } );
+
+  
     
     
     let noteId = 'note'+this.passedObject;
@@ -68,11 +84,12 @@ export class ShowNotePage {
 
 
   }
- /*
-  itemTapped(event, item) {
-    // That's right, we're pushing to ourselves!
-    this.navCtrl.push(SettingsPage, {
-      item: item
-    });
-  }*/
+ 
+
+  ionViewWillLeave() {
+    if (this.settings.phoneAwake){
+      this.insomnia.allowSleepAgain();
+    }
+  }
+
 }

@@ -14,6 +14,7 @@ import { ShowNotePage } from '../pages/showNote/showNote';
 import { ScreenOrientation } from '@ionic-native/screen-orientation';
 import { StatusBar } from '@ionic-native/status-bar';
 import { SplashScreen } from '@ionic-native/splash-screen';
+import { Insomnia } from '@ionic-native/insomnia';
 
 import { PageFilterPipe } from '../pipes/menuPagePipe';
 import { SettingsService } from '../services/settings';
@@ -48,6 +49,7 @@ import { SettingsService } from '../services/settings';
     SplashScreen,
     ScreenOrientation,
     SettingsService,
+    Insomnia,
     {provide: ErrorHandler, useClass: IonicErrorHandler}
   ]
 })

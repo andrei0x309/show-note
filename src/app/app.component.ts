@@ -1,5 +1,5 @@
 import { Component, ViewChild } from '@angular/core';
-import { Nav, Platform } from 'ionic-angular';
+import { App, Nav, Platform, MenuController, Keyboard, AlertController } from 'ionic-angular';
 import { StatusBar } from '@ionic-native/status-bar';
 import { SplashScreen } from '@ionic-native/splash-screen';
 import { Events } from 'ionic-angular';
@@ -26,7 +26,11 @@ export class ShowNoteApp {
   constructor(public platform: Platform,
      public statusBar: StatusBar,
       public splashScreen: SplashScreen,
-      private events: Events,) {
+      private events: Events,
+      public menu: MenuController,
+      private keyboard: Keyboard,
+      private alertCtrl: AlertController,
+    private app: App) {
     this.initializeApp();
 
     // used for an example of ngFor and navigation
@@ -45,7 +49,7 @@ export class ShowNoteApp {
 
 
   filterOutPages = [ 'showNote', 'editNote' ];
-
+ 
 
   initializeApp() {
     this.platform.ready().then(() => {
@@ -72,9 +76,62 @@ export class ShowNoteApp {
 
 
 
+ // Back Button
+ this.platform.registerBackButtonAction(() => {
+
+
+  let activePortal = this.app._appRoot._loadingPortal.getActive() ||
+    this.app._appRoot._modalPortal.getActive() ||
+    this.app._appRoot._toastPortal.getActive() ||
+    this.app._appRoot._overlayPortal.getActive();
+
+  if (activePortal) {
+    activePortal.dismiss();
+    return
+  } else if (this.menu.isOpen()) {
+
+    this.menu.close();
+
+  } else if (this.keyboard.isOpen()) {
+    this.keyboard.close();
+    return;
+  }
+  else {
+    if (this.nav.canGoBack()) {
+      this.nav.pop();
+    } else {
+
+      let alert = this.alertCtrl.create({
+        title: 'Close',
+        message: 'Do you want to exit the app?',
+        buttons: [
+          {
+            text: 'Yes',
+            handler: () => {
+              this.platform.exitApp();
+            }
+          },
+          {
+            text: 'No',
+            role: 'cancel',
+            handler: () => {
+              // console.log('Clicked NU');
+            }
+          }
+        ]
+      });
+      alert.present();
+    }
+
+
+  }
+});
+
 
       this.statusBar.styleDefault();
       this.splashScreen.hide();
+
+
     });
   }
 

@@ -1,5 +1,5 @@
 {
-  "name": "showNote-andrei0x309.ro",
+  "name": "@andrei0x309.ro/show-note",
   "version": "0.0.4",
   "author": "andrei0x309",
   "homepage": "https://flashsoft.ro",
@@ -22,13 +22,14 @@
     "@angular/platform-browser-dynamic": "5.0.3",
     "@ionic-native/app-minimize": "^4.5.3",
     "@ionic-native/core": "4.4.0",
-    "@ionic-native/screen-orientation": "^4.5.3",
     "@ionic-native/splash-screen": "4.4.0",
     "@ionic-native/status-bar": "4.4.0",
     "@ionic/storage": "^2.1.3",
+    "cordova-android": "7.0.0",
     "cordova-plugin-appminimize": "^1.0.0",
     "cordova-plugin-screen-orientation": "^3.0.1",
     "cordova-sqlite-storage": "^2.2.0",
+    "es6-promise-plugin": "^4.2.2",
     "ionic-angular": "3.9.2",
     "ionicons": "3.0.0",
     "rxjs": "5.5.2",
@@ -39,7 +40,7 @@
     "@ionic/app-scripts": "3.1.8",
     "typescript": "2.4.2"
   },
-  "description": "This app is made to show notes to to somone as if you handed a pice of paper but insted you hand a phone.",
+  "description": "This app is made to store and show notes to to someone as if you handed a pice of paper but insted you hand your device.",
   "cordova": {
     "plugins": {
       "cordova-sqlite-storage": {},

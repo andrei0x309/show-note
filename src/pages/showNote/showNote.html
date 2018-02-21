@@ -9,8 +9,8 @@
 
 <ion-content center text-center>
   
-  <ion-grid class="note-text-size-normal">
-    <ion-row center>
+  <ion-grid [class]="textSizeClass">
+    <ion-row *ngIf='settings.noteTitleOn' center>
       <ion-col col-12>  <div class="note-title-portrait">{{ note.title }}</div></ion-col>
     </ion-row>
     <ion-row center>
