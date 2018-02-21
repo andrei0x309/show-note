@@ -11,61 +11,39 @@
 
         <ion-list>
     <ion-item>
-    <ion-label>Phone display tais awake when showing note.</ion-label>
-    <ion-checkbox color="dark" checked="true"></ion-checkbox>
+    <ion-label>Phone display stais awake when showing note.</ion-label>
+    <ion-checkbox [(ngModel)]="cb_awake" color="dark" ></ion-checkbox>
   </ion-item>
 
   <ion-item>
-    <ion-label>Display title note when showing note.</ion-label>
-    <ion-checkbox color="dark" checked="true"></ion-checkbox>
+    <ion-label>Display note title when showing note.</ion-label>
+    <ion-checkbox [(ngModel)]="cb_title" color="dark" ></ion-checkbox>
   </ion-item>
 
-  <ion-item>
-    <ion-label>Display page title when showing note.</ion-label>
-    <ion-checkbox color="dark" checked="true"></ion-checkbox>
-  </ion-item>
-</ion-list>
-
-    
-
-    <ion-list radio-group>
-      <ion-list-header>
-        Text orientation when showing note.
-      </ion-list-header>
     
       <ion-item>
-        <ion-label>Portrait</ion-label>
-        <ion-radio checked="1" value="go"></ion-radio>
+          <ion-label>Orientation when showing note.</ion-label>
+      <ion-select [(ngModel)]="settingsOrientation">
+        <ion-option value="1">Portrait</ion-option>
+        <ion-option value="2">Landscape</ion-option>
+      </ion-select>
+    </ion-item>
+ 
+        <ion-item>
+            <ion-label>Show Note Text Size.</ion-label> 
+        <ion-select [(ngModel)]="settingTextSize">
+          <ion-option value="1">Normal</ion-option>
+          <ion-option value="2">Large</ion-option>
+          <ion-option value="3">Very Large</ion-option>
+        </ion-select>
       </ion-item>
-    
+
       <ion-item>
-        <ion-label>Landscape</ion-label>
-        <ion-radio value="2"></ion-radio>
+          <button [disabled]="procesingSave" (click)="saveSettings()" ion-button primary>
+            <ion-icon name="done-all"></ion-icon> &nbsp; Save</button>
       </ion-item>
-    
-    </ion-list>
 
-
-  <ion-list radio-group>
-    <ion-list-header>
-      Show Note Text Size
-    </ion-list-header>
-  
-    <ion-item>
-      <ion-label>Normal</ion-label>
-      <ion-radio checked="1" value="go"></ion-radio>
-    </ion-item>
-  
-    <ion-item>
-      <ion-label>Large</ion-label>
-      <ion-radio value="2"></ion-radio>
-    </ion-item>
-  
-    <ion-item>
-      <ion-label>Very Large</ion-label>
-      <ion-radio value="3" ></ion-radio>
-    </ion-item>
-  </ion-list>
+      </ion-list>
 
 
  <!--

@@ -1,8 +1,11 @@
+
 import { Component } from '@angular/core';
 import { NavController, NavParams } from 'ionic-angular';
 import { Storage } from '@ionic/storage';
 import { AlertController } from 'ionic-angular';
-import { LoadingController } from 'ionic-angular';
+
+//Service
+import { SettingsService } from './../../services/settings';
 
 //Interface
 import { SettingsObj } from '../../interfaces/SettingsInterface'
@@ -13,33 +16,86 @@ import { SettingsObj } from '../../interfaces/SettingsInterface'
   templateUrl: 'settings.html'
 })
 export class SettingsPage {
+  
+  cb_awake: boolean = true;
+  cb_title: boolean = true ;
+  settingsOrientation: string = "1";
+  settingTextSize: string = "1"; 
+  
+  procesingSave = false;
+  settings: SettingsObj;
+
+
+
   selectedItem: any;
   icons: string[];
   items: Array<{title: string, note: string, icon: string}>;
 
-  constructor(public navCtrl: NavController, public navParams: NavParams,
-    private storage: Storage, private alertCtrl: AlertController, public loadingCtrl: LoadingController) {
-    // If we navigated to this page, we will have an item available as a nav param
-    this.selectedItem = navParams.get('item');
+  constructor(public navCtrl: NavController,
+    private storage: Storage,
+    private settingsService: SettingsService,
+   private alertCtrl: AlertController) {
+    
+      this.storage.get('settings').then( sOb => {
+        this.settings = sOb;
 
-    // Let's populate this page with some filler content for funzies
-    this.icons = ['flask', 'wifi', 'beer', 'football', 'basketball', 'paper-plane',
-    'american-football', 'boat', 'bluetooth', 'build'];
+        this.cb_awake = this.settings.phoneAwake;
+        this.cb_title = this.settings.noteTitleOn;
+        this.settingsOrientation = this.settings.noteOrientation;
+        this.settingTextSize = this.settings.textSize;
 
-    this.items = [];
-    for (let i = 1; i < 11; i++) {
-      this.items.push({
-        title: 'Item ' + i,
-        note: 'This is item #' + i,
-        icon: this.icons[Math.floor(Math.random() * this.icons.length)]
+      console.log(this.settings);
+
+      } ).catch( () => {
+        this.settings = this.settingsService.giveDefaultSertvice();
       });
-    }
+
+      
+
   }
 
-  itemTapped(event, item) {
-    // That's right, we're pushing to ourselves!
-    this.navCtrl.push(SettingsPage, {
-      item: item
+
+  presentAlert() {
+    let alert = this.alertCtrl.create({
+      title: 'Success',
+      subTitle: 'Settings have been saved',
+      buttons: ['Dismiss']
     });
+    alert.present();
   }
+
+  presentAlertError() {
+    let alert = this.alertCtrl.create({
+      title: 'Error',
+      subTitle: 'Settings could not be saved',
+      buttons: ['Dismiss']
+    });
+    alert.present();
+  }
+
+
+  saveSettings(){
+    this.procesingSave = true;
+    
+    this.settings.phoneAwake = this.cb_awake;
+    this.settings.noteTitleOn = this.cb_title;
+    this.settings.noteOrientation = this.settingsOrientation;
+    this.settings.textSize = this.settingTextSize;
+    
+    this.storage.set('settings', this.settings).then(
+      () => {
+        this.procesingSave = false;
+        this.presentAlert();
+      }
+    ).catch(
+      () => {
+        this.procesingSave = false;
+        this.presentAlert();
+      }
+    );
+
+
+  }
+
+
 }

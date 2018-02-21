@@ -11,10 +11,12 @@ import { EditNotePage } from '../pages/editNote/editNote';
 import { SettingsPage } from '../pages/settings/settings';
 import { ShowNotePage } from '../pages/showNote/showNote';
 
+import { ScreenOrientation } from '@ionic-native/screen-orientation';
 import { StatusBar } from '@ionic-native/status-bar';
 import { SplashScreen } from '@ionic-native/splash-screen';
 
 import { PageFilterPipe } from '../pipes/menuPagePipe';
+import { SettingsService } from '../services/settings';
 
 
 @NgModule({
@@ -44,6 +46,8 @@ import { PageFilterPipe } from '../pipes/menuPagePipe';
   providers: [
     StatusBar,
     SplashScreen,
+    ScreenOrientation,
+    SettingsService,
     {provide: ErrorHandler, useClass: IonicErrorHandler}
   ]
 })
