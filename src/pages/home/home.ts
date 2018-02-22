@@ -16,25 +16,36 @@ export class HomePage {
 
   items: Array<NoteEntity> = [];
   noNotes: boolean = false;
-
-  
+  notesPerPage:number = 2;
+  notesAddPerScroll:number = 2;
+  noMoreNotes: boolean = false;
+  showNoMoreNotesCheck: boolean = false;
 
 
   constructor(public navCtrl: NavController, private storage: Storage, private alertCtrl: AlertController, private events: Events,) {
-    this.events = this.events; // Just to get rid of the stupid "unused" warning
+
     this.storage.keys().then(keys => {
     let notes = keys.filter(k => k.indexOf('note') !== -1);
         if (notes.length > 0) {
-          notes.forEach( noteKey => {
-            this.storage.get(noteKey).then(note => {
+          let c = { count:0 };
+
+          notes.some( (noteKey):boolean => {
+            let a = false;
+            this.storage.get(noteKey).then( note => {
+              if (c.count > (this.notesPerPage - 1)) {
+                throw new Error();
+              } 
               this.items.push( note );
-            }).catch(_ => console.log('fail to get key'));
+              c.count++;
+              
+            }).catch( () => { a = true; }); 
+          if(a) return true;
           });
-         console.log(this.items);
         }else {
           this.noNotes = true;
-        }
-      });
+        }  
+      },
+      () => { console.log('fail to get key'); });
 
   }
 
@@ -82,22 +93,48 @@ export class HomePage {
   }
 
 
+  showNoMoreNotes(){
+    this.showNoMoreNotesCheck = true;
+
+    setTimeout(() => {
+      this.showNoMoreNotesCheck = false;
+    }, 750);
+    
+  }
+
 
 
   doInfinite(infiniteScroll) {
-    /*
-    console.log('Begin async operation');
+    
+    if(!this.noMoreNotes){
+
+      console.log('Begin async operation');
     infiniteScroll.complete();
+    let lastNote = this.items[ this.items.length -1]; 
+    
     
     setTimeout(() => {
-      for (let i = 0; i < 30; i++) {
-        this.items.push( this.items.length );
+      for (let i = 0; i < this.notesAddPerScroll; i++) {
+        this.storage.get('note'+(lastNote.id+i+1)).then(
+          el => {
+            this.items.push(el);
+          },
+          () => {
+            this.noMoreNotes = true;
+            this.showNoMoreNotes();
+          }
+        );
       }
 
       console.log('Async operation has ended');
       infiniteScroll.complete();
     }, 500);
-   */
+
+    }else{
+      this.showNoMoreNotes()
+    }
+    
+   
   }
 
 

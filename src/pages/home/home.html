@@ -45,7 +45,11 @@
       </ion-row>
     
     </ion-card>
-    
+    <ion-list *ngIf="noMoreNotes" class="fadeMe">
+    <ion-item>
+      <p innerHTML="There are no more notes." class="error" ></p>
+   </ion-item>
+  </ion-list>
 </ng-template>
 
  <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
