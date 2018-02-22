@@ -16,10 +16,11 @@ export class HomePage {
 
   items: Array<NoteEntity> = [];
   noNotes: boolean = false;
-  notesPerPage:number = 2;
+  notesPerPage:number = 8;
   notesAddPerScroll:number = 2;
   noMoreNotes: boolean = false;
   showNoMoreNotesCheck: boolean = false;
+  timeOutCheck: { 1: boolean; } = { 1:false };
 
 
   constructor(public navCtrl: NavController, private storage: Storage, private alertCtrl: AlertController, private events: Events,) {
@@ -95,17 +96,21 @@ export class HomePage {
 
   showNoMoreNotes(){
     this.showNoMoreNotesCheck = true;
-
+    if(this.timeOutCheck[1] == false){
+      this.timeOutCheck[1] = true;
     setTimeout(() => {
       this.showNoMoreNotesCheck = false;
-    }, 750);
-    
+      this.timeOutCheck[1] = false;
+    }, 5000);
+    }
   }
 
 
 
   doInfinite(infiniteScroll) {
     
+    console.log(this.showNoMoreNotesCheck);
+
     if(!this.noMoreNotes){
 
       console.log('Begin async operation');
@@ -114,14 +119,20 @@ export class HomePage {
     
     
     setTimeout(() => {
+      let ob = this;
       for (let i = 0; i < this.notesAddPerScroll; i++) {
-        this.storage.get('note'+(lastNote.id+i+1)).then(
+        ob.storage.get('note'+(lastNote.id+i+1)).then(
           el => {
-            this.items.push(el);
+            if(el == null){
+              ob.noMoreNotes = true;
+              ob.showNoMoreNotes();
+            }else{
+              ob.items.push(el);
+          }
           },
           () => {
-            this.noMoreNotes = true;
-            this.showNoMoreNotes();
+            ob.noMoreNotes = true;
+            ob.showNoMoreNotes();
           }
         );
       }
@@ -131,7 +142,8 @@ export class HomePage {
     }, 500);
 
     }else{
-      this.showNoMoreNotes()
+      this.showNoMoreNotes();
+      infiniteScroll.complete();
     }
     
    

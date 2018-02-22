@@ -45,9 +45,9 @@
       </ion-row>
     
     </ion-card>
-    <ion-list *ngIf="noMoreNotes" class="fadeMe">
-    <ion-item>
-      <p innerHTML="There are no more notes." class="error" ></p>
+    <ion-list *ngIf="showNoMoreNotesCheck" class="fadeMe">
+    <ion-item style="color: #aa2a09;padding: 1rem 1rem 1rem 1rem; font-size:1.6rem;" >
+      <ion-icon name="alert"></ion-icon>&nbsp;&nbsp;There are no more notes.
    </ion-item>
   </ion-list>
 </ng-template>
