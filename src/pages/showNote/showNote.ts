@@ -30,11 +30,7 @@ export class ShowNotePage {
    
   if (this.settings.phoneAwake){
     this.insomnia.keepAwake();
-  }
-
-  
-
-  }
+  }}
  
  private selectedOrientation = { 1:this.screenOrientation.ORIENTATIONS.PORTRAIT, 2:this.screenOrientation.ORIENTATIONS.LANDSCAPE  };
  private textSizeItems =  { 1:'note-text-size-normal', 2:'note-text-size-large' , 3:'note-text-size-vlarge'  } ;
@@ -49,23 +45,31 @@ export class ShowNotePage {
     message: ''
   };
 
+
+
   constructor(public navCtrl: NavController,
      public navParams: NavParams,
      private storage: Storage,
      public screenOrientation: ScreenOrientation,
      private insomnia: Insomnia, 
      private settingsService: SettingsService) {
-      // First get the defalut Settings
-      this.settings = this.settingsService.giveDefaultSertvice();
-      // Only works on phone ( comment when testing only as web app)
-      this.phoneOnlyConstructor();
+      
+    // First get the defalut Settings
+    this.settings = this.settingsService.giveDefaultSertvice();
+      
      // Get the setings from storage
       this.storage.get('settings').then( sOb => {
-        this.settings = sOb;
+        if(sOb) this.settings = sOb;
         this.textSizeClass = this.textSizeItems[this.settings.textSize];
-        
 
-      } );
+     // Only works on phone ( comment when testing only as web app)
+      this.phoneOnlyConstructor();
+
+      },
+    () => {
+      this.phoneOnlyConstructor();
+    }
+    );
 
   
     
@@ -89,7 +93,9 @@ export class ShowNotePage {
   ionViewWillLeave() {
     if (this.settings.phoneAwake){
       this.insomnia.allowSleepAgain();
+      this.screenOrientation.unlock();
     }
+    
   }
 
 }

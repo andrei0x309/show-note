@@ -1,3 +1,4 @@
+import { HomePage } from './../pages/home/home';
 import { Component, ViewChild } from '@angular/core';
 import { App, Nav, Platform, MenuController, Keyboard, AlertController } from 'ionic-angular';
 import { StatusBar } from '@ionic-native/status-bar';
@@ -6,7 +7,6 @@ import { Events } from 'ionic-angular';
 
 
 
-import { HomePage } from '../pages/home/home';
 import { AddNotePage } from '../pages/addNote/addNote';
 import { SettingsPage } from '../pages/settings/settings';
 import { EditNotePage } from '../pages/editNote/editNote';
@@ -44,7 +44,7 @@ export class ShowNoteApp {
       { title: 'editNote', component: EditNotePage, icon:null },
     ];
 
-
+    
   }
 
 
@@ -74,7 +74,7 @@ export class ShowNoteApp {
             
         });
 
-
+       // console.log();
 
  // Back Button
  this.platform.registerBackButtonAction(() => {
@@ -97,8 +97,8 @@ export class ShowNoteApp {
     return;
   }
   else {
-    if (this.nav.canGoBack()) {
-      this.nav.pop();
+    if (this.nav.getActive().component != HomePage ) {
+      this.nav.setRoot(this.rootPage);  
     } else {
 
       let alert = this.alertCtrl.create({

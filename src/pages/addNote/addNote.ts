@@ -64,6 +64,7 @@ export class AddNotePage {
 
 
   sureClearNotes() {
+    this.storage.clear();
     this.storage.keys().then(keys => {
       keys.forEach(key => {
         this.storage.remove(key)
