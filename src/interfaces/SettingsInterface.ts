@@ -3,5 +3,5 @@ export interface SettingsObj {
     phoneAwake: boolean,
     noteTitleOn: boolean,
     noteOrientation: string,
-    textSize: string;    
+    textSize: string 
   }

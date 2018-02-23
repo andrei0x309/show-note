@@ -74,7 +74,7 @@ export class ShowNotePage {
   
     
     
-    let noteId = 'note'+this.passedObject;
+    let noteId = 'note-'+this.passedObject;
 
     this.storage.get(noteId).then(
      // Got Note

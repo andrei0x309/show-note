@@ -60,7 +60,7 @@ if(lastId == null){
   presentAlert() {
     let alert = this.alertCtrl.create({
       title: 'Success',
-      subTitle: 'All og your notes have been deleted',
+      subTitle: 'All your notes have been deleted.',
       buttons: ['Dismiss']
     });
     alert.present();
@@ -110,7 +110,7 @@ if(lastId == null){
           nid = this.generateNewId(nid);
           console.log(nid);
           this.storage.set('lastIdNObj', nid);
-          this.storage.set('note-' + nid, { nid, title:this.note.title, message:this.note.message }).then(
+          this.storage.set('note-' + nid, { id:nid, title:this.note.title, message:this.note.message }).then(
             // Test 
             () =>{
              this.storage.get('note-' + nid).then(

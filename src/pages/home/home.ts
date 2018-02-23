@@ -15,23 +15,27 @@ import { NoteEntity } from '../../interfaces/NoteEntity';
 export class HomePage {
 
   items: Array<NoteEntity> = [];
+  idsNotes: Array<string> = [];
   noNotes: boolean = false;
-  notesPerPage:number = 36;
-  notesAddPerScroll:number = 2;
+  notesPerPage:number = 8;
+  notesAddPerScroll:number = 4;
   noMoreNotes: boolean = false;
   showNoMoreNotesCheck: boolean = false;
   deleteSpinner:boolean = false;
   timeOutCheck: { 1: boolean; } = { 1:false };
 
+  protoSettingOrderRecent = true;
 
+  
   constructor(public navCtrl: NavController, private storage: Storage, private alertCtrl: AlertController, private events: Events,) {
-
+ 
     this.storage.keys().then(keys => {
-    let notes = keys.filter(k => k.indexOf('note-') !== -1);
-        if (notes.length > 0) {
+    this.idsNotes = keys.filter(k => k.indexOf('note-') !== -1);
+    if(this.protoSettingOrderRecent) this.idsNotes = this.idsNotes.reverse();
+        if ( this.idsNotes.length > 0) {
           let c = { count:0 };
 
-          notes.some( (noteKey):boolean => {
+          this.idsNotes.some( (noteKey):boolean => {
             let a = false;
             this.storage.get(noteKey).then( note => {
               if (c.count > (this.notesPerPage)) {
@@ -39,7 +43,7 @@ export class HomePage {
               } 
               this.items.push( note );
               c.count++;
-              
+              console.log(this.items);
             }).catch( () => { a = true; }); 
           if(a) return true;
           });
@@ -79,32 +83,47 @@ export class HomePage {
         {
           text: 'Delete',
           handler: () => {
+            this.deleteSpinner = true;
             this.storage.get('lastIdNObj').then ( lid => {
               if( noteid == lid){
-                this.deleteSpinner = true;
-                this.storage.keys().then(keys => {
-                  let notes = keys.filter(k => k.indexOf('note-') !== -1);
-                  this.storage.remove(notes.splice(-1)[0].split('-')[1]);
+                let nid;
+                if(this.protoSettingOrderRecent){
+                    this.items.shift();
+                    this.idsNotes.shift();
+                    nid =  this.idsNotes[0];
+                  }else {
+                  this.items.pop();
+                  this.idsNotes.pop();
+                   nid = this.idsNotes[this.idsNotes.length-1];
+                  }
+
+                  this.storage.set('lastIdNObj', nid);
+                  this.storage.remove(lid);
                   this.deleteSpinner = false;
-                });
+                
               }else{
-                this.storage.remove(lid);
+                let noteSearch = noteid;
+                  let indeXofNote;
+                  this.items.some( (n,i) => {
+                    if(n.id == noteSearch ){
+                      indeXofNote = i;
+                      return true;
+                    }
+                  } );
+                  console.log(indeXofNote);
+
+                  //this.items.splice(indeXofNote,1); 
+                  //this.idsNotes.splice(indeXofNote,1);
+                 //this.storage.remove(lid);
+                  //this.deleteSpinner = false;
               }
 
             });
-            
+
             if (this.items.length < 1) {
               this.noNotes = true;
             }
             
-            /*
-            let delIndex = this.items.findIndex(e=>e.id == noteid);
-            if(delIndex != -1) this.items.splice(delIndex, 1);
-            this.storage.remove('note'+noteid);
-            if (this.items.length < 1) {
-              this.noNotes = true;
-            }
-            */
           }
         }
       ]
@@ -135,20 +154,24 @@ export class HomePage {
 
       console.log('Begin async operation');
     infiniteScroll.complete();
-    let lastNote = this.items[ this.items.length -1]; 
-    
-    
+
     setTimeout(() => {
       let ob = this;
       for (let i = 0; i < this.notesAddPerScroll; i++) {
-        ob.storage.get('note'+(lastNote.id+i+1)).then(
+        let nextIndex = (this.idsNotes.indexOf('note-'+this.items[this.items.length-1].id) +i+1 );
+        if(nextIndex > this.idsNotes.length -1 ) {
+          ob.noMoreNotes = true;
+          ob.showNoMoreNotes();
+          continue;
+        }
+        ob.storage.get(this.idsNotes[nextIndex]).then(
           el => {
             if(el == null){
               ob.noMoreNotes = true;
               ob.showNoMoreNotes();
             }else{
               ob.items.push(el);
-          }
+          } 
           },
           () => {
             ob.noMoreNotes = true;

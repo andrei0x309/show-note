@@ -28,7 +28,7 @@ export class EditNotePage {
   MsgObj: Array<String> = ["", "", ""];
 
   note: NoteEntity = {
-    id: 0,
+    id: '',
     title: '',
     message: ''
   };
@@ -38,7 +38,7 @@ export class EditNotePage {
      private storage: Storage,
      private events: Events) {
 
-        let noteId = 'note'+this.passedObject;
+        let noteId = 'note-'+this.passedObject;
 
         this.storage.get(noteId).then(
          // Got Note
