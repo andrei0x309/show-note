@@ -40,7 +40,7 @@ export class ShowNotePage {
  settings: SettingsObj;
 
   note: NoteEntity = {
-    id: 0,
+    id: '',
     title: '',
     message: ''
   };

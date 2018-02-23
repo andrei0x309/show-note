@@ -1,5 +1,5 @@
 export interface NoteEntity {
-  id: number,  
+  id: string,  
   title: string,
   message: string;    
 }

@@ -16,24 +16,25 @@ export class HomePage {
 
   items: Array<NoteEntity> = [];
   noNotes: boolean = false;
-  notesPerPage:number = 8;
+  notesPerPage:number = 36;
   notesAddPerScroll:number = 2;
   noMoreNotes: boolean = false;
   showNoMoreNotesCheck: boolean = false;
+  deleteSpinner:boolean = false;
   timeOutCheck: { 1: boolean; } = { 1:false };
 
 
   constructor(public navCtrl: NavController, private storage: Storage, private alertCtrl: AlertController, private events: Events,) {
 
     this.storage.keys().then(keys => {
-    let notes = keys.filter(k => k.indexOf('note') !== -1);
+    let notes = keys.filter(k => k.indexOf('note-') !== -1);
         if (notes.length > 0) {
           let c = { count:0 };
 
           notes.some( (noteKey):boolean => {
             let a = false;
             this.storage.get(noteKey).then( note => {
-              if (c.count > (this.notesPerPage - 1)) {
+              if (c.count > (this.notesPerPage)) {
                 throw new Error();
               } 
               this.items.push( note );
@@ -62,7 +63,7 @@ export class HomePage {
     this.events.publish('page:open', id, 'show-note');
   }
 
-  deleteNote(noteid: number ) {
+  deleteNote(noteid: string ) {
     
     let alert = this.alertCtrl.create({
       title: `Delete Note [${noteid}]`,
@@ -78,13 +79,32 @@ export class HomePage {
         {
           text: 'Delete',
           handler: () => {
+            this.storage.get('lastIdNObj').then ( lid => {
+              if( noteid == lid){
+                this.deleteSpinner = true;
+                this.storage.keys().then(keys => {
+                  let notes = keys.filter(k => k.indexOf('note-') !== -1);
+                  this.storage.remove(notes.splice(-1)[0].split('-')[1]);
+                  this.deleteSpinner = false;
+                });
+              }else{
+                this.storage.remove(lid);
+              }
+
+            });
             
+            if (this.items.length < 1) {
+              this.noNotes = true;
+            }
+            
+            /*
             let delIndex = this.items.findIndex(e=>e.id == noteid);
             if(delIndex != -1) this.items.splice(delIndex, 1);
             this.storage.remove('note'+noteid);
             if (this.items.length < 1) {
               this.noNotes = true;
             }
+            */
           }
         }
       ]
@@ -109,8 +129,8 @@ export class HomePage {
 
   doInfinite(infiniteScroll) {
     
-    console.log(this.showNoMoreNotesCheck);
-
+    console.log(this.items);
+    
     if(!this.noMoreNotes){
 
       console.log('Begin async operation');

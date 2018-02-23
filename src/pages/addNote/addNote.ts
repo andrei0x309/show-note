@@ -19,11 +19,13 @@ export class AddNotePage {
   showConfirmClearAll: boolean = false;
   showAddSpiner: boolean = false;
   showAddMsg: boolean = false;
+  timeOutCheck: { 1: boolean; } = { 1:false };
+
 
   MsgObj: Array<String> = ["", "", ""];
 
   note: NoteEntity = {
-    id: 0,
+    id: '',
     title: '',
     message: ''
   };
@@ -41,6 +43,20 @@ export class AddNotePage {
 }
 
 
+generateNewId(lastId: string): string{
+if(lastId == null){
+  return 'a';
+}else{
+  let lastLetter = lastId[lastId.length - 1];
+  if(lastLetter === 'z'){
+    return lastId+'a';
+  }else{
+    return lastId.replace(/.$/,String.fromCharCode(lastLetter.charCodeAt(0)+1));
+  }
+ }
+}
+
+
   presentAlert() {
     let alert = this.alertCtrl.create({
       title: 'Success',
@@ -51,11 +67,11 @@ export class AddNotePage {
   }
 
   presentMsg() {
-    this.MsgObj[2] = "x";
-    this.showAddMsg = true;
-    if (this.MsgObj[2].length > 0) {
+    if(this.timeOutCheck[1] == false){
+      this.timeOutCheck[1] = true;
+      this.showAddMsg = true;
       setTimeout(() => {
-        this.MsgObj[2] = "";
+        this.timeOutCheck[1] = false;
         this.showAddMsg = false;
       }, 2500);
     }
@@ -64,11 +80,12 @@ export class AddNotePage {
 
 
   sureClearNotes() {
-    this.storage.clear();
     this.storage.keys().then(keys => {
       keys.forEach(key => {
-        this.storage.remove(key)
+        if(key.indexOf('note-') != -1)  
+        this.storage.remove(key);
       });
+      this.storage.remove('lastIdNObj');
       this.presentAlert()
     });
 
@@ -87,31 +104,32 @@ export class AddNotePage {
 
     } else {
 
-      this.storage.keys().then(keys => {
-        console.log(keys);
-        let lastNote = keys.filter(k => k.indexOf('note') !== -1).slice(-1);
-        console.log(lastNote.length);
-        if (lastNote.length > 0) {
-          console.log(lastNote[0]);
-          this.storage.get(lastNote[0]).then(n => {
-            this.note.id = n.id + 1;
-            this.storage.set('note' + this.note.id, { id:this.note.id, title:this.note.title, message:this.note.message });
-            console.log(n);
-          }).catch(_ => console.log('fail to get key'));
-        } else {
-          this.note.id = 1;
-          this.storage.set('note' + this.note.id, { id:this.note.id, title:this.note.title, message:this.note.message });
+      this.storage.get('lastIdNObj').then( 
+        nid => {
+          console.log(nid);
+          nid = this.generateNewId(nid);
+          console.log(nid);
+          this.storage.set('lastIdNObj', nid);
+          this.storage.set('note-' + nid, { nid, title:this.note.title, message:this.note.message }).then(
+            // Test 
+            () =>{
+             this.storage.get('note-' + nid).then(
+              n => {
+                console.log(n);
+              }
+             );
+          }); 
         }
-        this.showAddSpiner = false
-        this.MsgObj[0] = "Your note was added.";
-        this.MsgObj[1] = "success";
-        this.presentMsg()
+      );
 
-      });
+      this.showAddSpiner = false
+      this.MsgObj[0] = "Your note was added.";
+      this.MsgObj[1] = "success";
+      this.presentMsg()
 
-      console.log(this.note.message);
-      console.log(this.note.title);
-      console.log("triggerd");
+
+
+
     }
   }
 

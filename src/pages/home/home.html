@@ -16,6 +16,12 @@
 
 <ng-template #elseBlock>
    
+  <ion-item *ngIf="deleteSpinner; else elseNotDelete">
+    <ion-spinner name="bubbles"></ion-spinner>
+  </ion-item> 
+
+  <ng-template #elseNotDelete>
+
     <ion-card  *ngFor="let i of items">
 
       <ion-item>
@@ -50,6 +56,7 @@
       <ion-icon name="alert"></ion-icon>&nbsp;&nbsp;There are no more notes.
    </ion-item>
   </ion-list>
+</ng-template>
 </ng-template>
 
  <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
