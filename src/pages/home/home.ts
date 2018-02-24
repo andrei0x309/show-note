@@ -84,38 +84,49 @@ export class HomePage {
           text: 'Delete',
           handler: () => {
             this.deleteSpinner = true;
-            this.storage.get('lastIdNObj').then ( lid => {
+            console.log(noteid);
+            let ob = this;
+            this.storage.get('lastIdNObj').then( lid => {
+              
               if( noteid == lid){
                 let nid;
-                if(this.protoSettingOrderRecent){
-                    this.items.shift();
-                    this.idsNotes.shift();
-                    nid =  this.idsNotes[0];
+                if(ob.protoSettingOrderRecent){
+                  ob.items.shift();
+                  ob.idsNotes.shift();
+                  nid =  ob.idsNotes[0];
                   }else {
-                  this.items.pop();
-                  this.idsNotes.pop();
-                   nid = this.idsNotes[this.idsNotes.length-1];
+                    ob.items.pop();
+                    ob.idsNotes.pop();
+                   nid = ob.idsNotes[ob.idsNotes.length-1];
+                  }
+                
+                  if(nid == undefined){
+                    ob.storage.remove('lastIdNObj');
+                    ob.noNotes = true;
+                    console.log(ob.noNotes);
+                  }else{
+                    ob.storage.set('lastIdNObj', nid.split('-')[1]);
                   }
 
-                  this.storage.set('lastIdNObj', nid);
-                  this.storage.remove(lid);
-                  this.deleteSpinner = false;
+                 
+                  ob.storage.remove('note-'+noteid);
+                  ob.deleteSpinner = false;
                 
               }else{
                 let noteSearch = noteid;
                   let indeXofNote;
-                  this.items.some( (n,i) => {
+                  ob.items.some( (n,i) => {
                     if(n.id == noteSearch ){
                       indeXofNote = i;
                       return true;
                     }
                   } );
-                  console.log(indeXofNote);
-
-                  //this.items.splice(indeXofNote,1); 
-                  //this.idsNotes.splice(indeXofNote,1);
-                 //this.storage.remove(lid);
-                  //this.deleteSpinner = false;
+                  
+                  let delKey:string = ob.idsNotes[indeXofNote];
+                  ob.storage.remove(delKey);
+                  ob.items.splice(indeXofNote,1); 
+                  ob.idsNotes.splice(indeXofNote,1);
+                  ob.deleteSpinner = false;
               }
 
             });
