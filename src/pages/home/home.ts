@@ -70,7 +70,7 @@ export class HomePage {
   deleteNote(noteid: string ) {
     
     let alert = this.alertCtrl.create({
-      title: `Delete Note [${noteid}]`,
+      title: `Delete Note`, // [${noteid}]
       message: 'Are you sure?<br>(this action can\'t be undone.)' ,
       buttons: [
         {

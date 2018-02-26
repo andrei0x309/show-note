@@ -11,6 +11,8 @@ import { AddNotePage } from '../pages/addNote/addNote';
 import { SettingsPage } from '../pages/settings/settings';
 import { EditNotePage } from '../pages/editNote/editNote';
 import { ShowNotePage } from '../pages/showNote/showNote';
+import { AboutPage } from '../pages/about/about';
+
 
 
 @Component({
@@ -38,6 +40,7 @@ export class ShowNoteApp {
       { title: 'Your Notes', component: HomePage ,  icon: "home" },
       { title: 'Add Note', component: AddNotePage , icon: "add-circle" },
       { title: 'Settings', component: SettingsPage, icon: "cog" },
+      { title: 'About', component: AboutPage, icon: "help-circle" },
       
       // Excluded from the menu
       { title: 'showNote', component: ShowNotePage, icon:null },
