@@ -1,8 +1,7 @@
 {
   "name": "showNote",
-  "app_id": "",
-  "type": "ionic-angular",
+  "type": "vue",
   "integrations": {
-    "cordova": {}
+    "capacitor": {}
   }
 }

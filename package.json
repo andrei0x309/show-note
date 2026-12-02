@@ -1,68 +1,39 @@
 {
   "name": "@andrei0x309.ro/show-note",
-  "version": "0.0.4",
+  "version": "0.2.0",
   "author": "andrei0x309",
-  "homepage": "https://flashsoft.ro",
+  "homepage": "https://flashsoft.eu",
   "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.3",
   "scripts": {
-    "clean": "ionic-app-scripts clean",
-    "build": "ionic-app-scripts build",
-    "lint": "ionic-app-scripts lint",
-    "ionic:build": "ionic-app-scripts build",
-    "ionic:serve": "ionic-app-scripts serve"
+    "dev": "vite --host 0.0.0.0",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "assets:android": "capacitor-assets generate --android --assetPath resources --iconBackgroundColor=#000000 --iconBackgroundColorDark=#000000 --splashBackgroundColor=#000000 --splashBackgroundColorDark=#000000",
+    "android:sync": "bun run build && cap sync android",
+    "android:build:debug": "bun run android:sync && cd android && cmd /c gradlew.bat assembleDebug",
+    "android:open": "cap open android"
   },
   "dependencies": {
-    "@angular/common": "5.0.3",
-    "@angular/compiler": "5.0.3",
-    "@angular/compiler-cli": "5.0.3",
-    "@angular/core": "5.0.3",
-    "@angular/forms": "5.0.3",
-    "@angular/http": "5.0.3",
-    "@angular/platform-browser": "5.0.3",
-    "@angular/platform-browser-dynamic": "5.0.3",
-    "@ionic-native/app-minimize": "^4.5.3",
-    "@ionic-native/core": "4.4.0",
-    "@ionic-native/insomnia": "^4.5.3",
-    "@ionic-native/screen-orientation": "^4.5.3",
-    "@ionic-native/splash-screen": "4.4.0",
-    "@ionic-native/status-bar": "4.4.0",
-    "@ionic/storage": "^2.1.3",
-    "cordova-android": "7.0.0",
-    "cordova-plugin-appminimize": "^1.0.0",
-    "cordova-plugin-device": "^2.0.1",
-    "cordova-plugin-insomnia": "^4.3.0",
-    "cordova-plugin-ionic-keyboard": "^2.0.5",
-    "cordova-plugin-ionic-webview": "^1.1.16",
-    "cordova-plugin-screen-orientation": "^3.0.1",
-    "cordova-plugin-splashscreen": "^5.0.2",
-    "cordova-plugin-whitelist": "^1.3.3",
-    "cordova-sqlite-storage": "^2.2.0",
-    "es6-promise-plugin": "^4.2.2",
-    "ionic-angular": "3.9.2",
-    "ionicons": "3.0.0",
-    "rxjs": "5.5.2",
-    "sw-toolbox": "3.6.0",
-    "zone.js": "0.8.18"
+    "@capacitor-community/keep-awake": "^8.0.1",
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/share": "^9.0.2",
+    "@ionic/storage": "^4.0.0",
+    "@ionic/vue": "^9.0.14",
+    "@ionic/vue-router": "^9.0.14",
+    "vue": "^3.5.46",
+    "vue-router": "^4.6.5"
   },
   "devDependencies": {
-    "@ionic/app-scripts": "3.1.8",
-    "typescript": "2.4.2"
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.0.0",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.0",
+    "vue-tsc": "^3.3.14"
   },
-  "description": "This app is made to store and show notes to to someone as if you handed a pice of paper but insted you hand your device.",
-  "cordova": {
-    "plugins": {
-      "cordova-sqlite-storage": {},
-      "cordova-plugin-screen-orientation": {},
-      "cordova-plugin-appminimize": {},
-      "cordova-plugin-whitelist": {},
-      "cordova-plugin-device": {},
-      "cordova-plugin-splashscreen": {},
-      "cordova-plugin-ionic-webview": {},
-      "cordova-plugin-ionic-keyboard": {},
-      "cordova-plugin-insomnia": {}
-    },
-    "platforms": [
-      "android"
-    ]
-  }
+  "description": "Store and display notes on your device."
 }

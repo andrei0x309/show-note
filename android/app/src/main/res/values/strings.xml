@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">showNote</string>
+    <string name="title_activity_main">showNote</string>
+    <string name="package_name">andrei0x309.ro.shownote</string>
+    <string name="custom_url_scheme">andrei0x309.ro.shownote</string>
+</resources>
