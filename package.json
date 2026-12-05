@@ -1,6 +1,6 @@
 {
   "name": "@andrei0x309.ro/show-note",
-  "version": "0.2.0",
+  "version": "2.0.0",
   "author": "andrei0x309",
   "homepage": "https://flashsoft.eu",
   "private": true,
@@ -10,6 +10,7 @@
     "dev": "vite --host 0.0.0.0",
     "build": "vue-tsc --noEmit && vite build",
     "preview": "vite preview",
+    "release": "bun run ./scripts/ts/gh-release-apk.ts",
     "assets:android": "capacitor-assets generate --android --assetPath resources --iconBackgroundColor=#000000 --iconBackgroundColorDark=#000000 --splashBackgroundColor=#000000 --splashBackgroundColorDark=#000000",
     "android:sync": "bun run build && cap sync android",
     "android:build:debug": "bun run android:sync && cd android && cmd /c gradlew.bat assembleDebug",

@@ -1,6 +1,12 @@
 # Show Note
 
-Show Note is an Ionic Vue app packaged for Android with Capacitor. Notes are stored on-device. Open a note with **Show** to keep the screen awake; leaving that page restores normal screen sleep.
+![Logo ](/resources/icon-small.png)
+
+Show Note is an Ionic Vue app packaged for Android with Capacitor.
+
+Open a note with **Show** to keep the **screen awake**; leaving that page restores normal screen sleep.
+
+Notes are stored **on-device**.
 
 ## Development
 
@@ -29,3 +35,11 @@ Search notes from the home screen by title, body, or both. Open Settings to impo
 ## App icon and theme
 
 Replace `resources/icon.png` with the square app icon source, then run `bun run assets:android` to regenerate the Android launcher and splash assets. The app follows the device's light/dark setting by default; use the sun/moon button in the header to choose the other theme. That choice is saved on the device.
+
+## Privacy Policy
+
+[PRIVACY_POLICY.md](PRIVACY_POLICY.md)
+
+## Demo
+
+https://github.com/user-attachments/assets/6c8ae370-0e1b-4573-8bd1-4bd6f99d055d
