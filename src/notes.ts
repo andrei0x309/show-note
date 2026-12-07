@@ -4,6 +4,7 @@ export interface Note {
   id: string;
   title: string;
   message: string;
+  createdAt: string;
 }
 
 export interface NoteBackup {
@@ -16,6 +17,13 @@ const storageName = '__noteShowDb';
 const noteKeyPrefix = 'note-';
 let storagePromise: Promise<Storage> | undefined;
 
+interface NoteRecord {
+  id: string;
+  title: string;
+  message: string;
+  createdAt?: unknown;
+}
+
 function openStorage(): Promise<Storage> {
   if (!storagePromise) {
     const storage = new Storage({
@@ -27,16 +35,34 @@ function openStorage(): Promise<Storage> {
   return storagePromise;
 }
 
-function isNote(value: unknown): value is Note {
+function isNoteRecord(value: unknown): value is NoteRecord {
   if (!value || typeof value !== 'object') {
     return false;
   }
-  const note = value as Record<string, unknown>;
+  if (!('id' in value) || !('title' in value) || !('message' in value)) {
+    return false;
+  }
   return (
-    typeof note.id === 'string' &&
-    typeof note.title === 'string' &&
-    typeof note.message === 'string'
+    typeof value.id === 'string' &&
+    typeof value.title === 'string' &&
+    typeof value.message === 'string'
   );
+}
+
+function isValidDate(value: unknown): value is string {
+  return typeof value === 'string' && Number.isFinite(Date.parse(value));
+}
+
+function normalizeNote(value: unknown, fallbackDate: string): Note {
+  if (!isNoteRecord(value)) {
+    throw new Error('Saved note data is invalid.');
+  }
+  return {
+    id: value.id,
+    title: value.title,
+    message: value.message,
+    createdAt: isValidDate(value.createdAt) ? value.createdAt : fallbackDate,
+  };
 }
 
 function createId(): string {
@@ -71,9 +97,10 @@ function importedNotes(value: unknown): Note[] {
     throw new Error('The selected file does not contain any notes.');
   }
 
-  return candidates.map((candidate) => {
+  const importedAt = Date.now();
+  return candidates.map((candidate, index) => {
     if (
-      !isNote(candidate) ||
+      !isNoteRecord(candidate) ||
       !candidate.id.trim() ||
       !candidate.title.trim() ||
       !candidate.message.trim()
@@ -84,6 +111,9 @@ function importedNotes(value: unknown): Note[] {
       id: candidate.id,
       title: candidate.title,
       message: candidate.message,
+      createdAt: isValidDate(candidate.createdAt)
+        ? candidate.createdAt
+        : new Date(importedAt - index).toISOString(),
     };
   });
 }
@@ -91,25 +121,39 @@ function importedNotes(value: unknown): Note[] {
 export async function listNotes(): Promise<Note[]> {
   const storage = await openStorage();
   const keys = (await storage.keys()).filter((key) => key.startsWith(noteKeyPrefix));
-  const notes: unknown[] = await Promise.all(keys.map((key) => storage.get(key)));
-  return notes.flatMap((note, index) => {
+  const entries: { key: string; note: unknown }[] = await Promise.all(
+    keys.map(async (key) => ({ key, note: await storage.get(key) })),
+  );
+  const migrationTime = Date.now();
+  const orderedNotes: Note[] = [];
+  for (const [index, entry] of entries.reverse().entries()) {
+    const note = entry.note;
     if (note == null) {
-      return [];
+      continue;
     }
-    if (!isNote(note)) {
-      throw new Error(`Saved note data for "${keys[index]}" is invalid.`);
+    if (!isNoteRecord(note)) {
+      throw new Error(`Saved note data for "${entry.key}" is invalid.`);
     }
-    return [note];
-  }).reverse();
+    const normalizedNote = normalizeNote(note, new Date(migrationTime - index).toISOString());
+    if (normalizedNote.createdAt !== note.createdAt) {
+      await storage.set(`${noteKeyPrefix}${normalizedNote.id}`, normalizedNote);
+    }
+    orderedNotes.push(normalizedNote);
+  }
+  return orderedNotes;
 }
 
 export async function getNote(id: string): Promise<Note> {
   const storage = await openStorage();
   const note: unknown = await storage.get(`${noteKeyPrefix}${id}`);
-  if (!isNote(note)) {
+  if (!isNoteRecord(note)) {
     throw new Error('This note could not be found.');
   }
-  return note;
+  const normalizedNote = normalizeNote(note, new Date().toISOString());
+  if (normalizedNote.createdAt !== note.createdAt) {
+    await storage.set(`${noteKeyPrefix}${id}`, normalizedNote);
+  }
+  return normalizedNote;
 }
 
 export async function createNote(title: string, message: string): Promise<Note> {
@@ -118,18 +162,22 @@ export async function createNote(title: string, message: string): Promise<Note> 
   while (await storage.get(`${noteKeyPrefix}${id}`)) {
     id = createId();
   }
-  const note: Note = { id, title, message };
+  const note: Note = { id, title, message, createdAt: new Date().toISOString() };
   await storage.set(`${noteKeyPrefix}${note.id}`, note);
   return note;
 }
 
-export async function updateNote(note: Note): Promise<void> {
+export async function updateNote(note: Omit<Note, 'createdAt'>): Promise<void> {
   const storage = await openStorage();
   const key = `${noteKeyPrefix}${note.id}`;
-  if (!(await storage.get(key))) {
+  const current: unknown = await storage.get(key);
+  if (!isNoteRecord(current)) {
     throw new Error('This note could not be found.');
   }
-  await storage.set(key, note);
+  await storage.set(key, {
+    ...note,
+    createdAt: isValidDate(current.createdAt) ? current.createdAt : new Date().toISOString(),
+  });
 }
 
 export async function deleteNote(id: string): Promise<void> {

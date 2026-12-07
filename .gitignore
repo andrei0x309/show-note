@@ -30,6 +30,7 @@ www/
 $RECYCLE.BIN/
 resources/android/
 src/assets/imgs
+screenshots
 
 .DS_Store
 Thumbs.db

@@ -13,11 +13,18 @@
       <div v-if="loading" class="note-state">
         <IonSpinner name="crescent" />
       </div>
-      <div v-else-if="note" class="display-note">
+      <div
+        v-else-if="note"
+        class="display-note"
+        :class="{ 'display-note--normal': noteDisplayAlignment === 'normal' }"
+      >
         <h1 v-if="showNoteTitle" :style="{ fontSize: `${noteFontSize * 1.2}px` }">
           {{ note.title }}
         </h1>
         <p :style="{ fontSize: `${noteFontSize}px` }">{{ note.message }}</p>
+        <time v-if="showNoteDate" class="note-date" :datetime="note.createdAt">
+          {{ formatNoteDate(note.createdAt) }}
+        </time>
       </div>
     </IonContent>
   </IonPage>
@@ -42,7 +49,13 @@ import { Capacitor } from '@capacitor/core';
 import { useRoute, useRouter } from 'vue-router';
 import { KeepAwake } from '@capacitor-community/keep-awake';
 import { getNote, type Note } from '../notes';
-import { noteFontSize, showNoteTitle } from '../noteSettings';
+import { formatNoteDate } from '../noteDate';
+import {
+  noteDisplayAlignment,
+  noteFontSize,
+  showNoteDate,
+  showNoteTitle,
+} from '../noteSettings';
 
 const route = useRoute();
 const router = useRouter();
@@ -126,6 +139,7 @@ function errorMessage(error: unknown): string {
 }
 
 .display-note h1 {
+  width: 100%;
   font-weight: 700;
   margin: 0;
   overflow-wrap: anywhere;
@@ -138,6 +152,22 @@ function errorMessage(error: unknown): string {
   margin: 0;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+.display-note .note-date {
+  color: var(--ion-color-medium);
+  font-size: 0.875rem;
+}
+
+.display-note--normal {
+  justify-content: flex-start;
+  align-items: stretch;
+  text-align: start;
+}
+
+.display-note--normal h1,
+.display-note--normal p {
+  text-align: start;
 }
 
 .note-state {

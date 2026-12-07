@@ -30,7 +30,7 @@ bun run android:open
 
 ## Note backups
 
-Search notes from the home screen by title, body, or both. Open Settings to import or export JSON backups, adjust the displayed note text size, or hide note titles. Imports merge notes; when an imported note ID already exists, the imported copy is assigned a new ID. Settings also includes information about the app and a link to other projects.
+Search notes from the home screen by title, body, or both. Notes show their creation date in the list and are ordered newest first by default; change the order in Settings. Settings also lets you choose whether to show the creation date when displaying a note (off by default), adjust the displayed note text size, choose centered (default) or normal note display alignment, hide note titles, and import or export JSON backups. Imports merge notes; when an imported note ID already exists, the imported copy is assigned a new ID. Settings includes information about the app and a link to other projects.
 
 ## App icon and theme
 

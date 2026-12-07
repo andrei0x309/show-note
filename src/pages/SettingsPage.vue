@@ -39,6 +39,38 @@
             Show note title
           </IonToggle>
         </IonItem>
+        <IonItem>
+          <IonToggle
+            :checked="showNoteDate"
+            @ionChange="changeDateVisibility"
+          >
+            Show date on note view
+          </IonToggle>
+        </IonItem>
+        <IonItem>
+          <IonSelect
+            label="Note order"
+            label-placement="stacked"
+            interface="popover"
+            :value="noteOrder"
+            @ionChange="changeNoteOrder"
+          >
+            <IonSelectOption value="newest-first">Newest to oldest</IonSelectOption>
+            <IonSelectOption value="oldest-first">Oldest to newest</IonSelectOption>
+          </IonSelect>
+        </IonItem>
+        <IonItem>
+          <IonSelect
+            label="Note display alignment"
+            label-placement="stacked"
+            interface="popover"
+            :value="noteDisplayAlignment"
+            @ionChange="changeNoteDisplayAlignment"
+          >
+            <IonSelectOption value="centered">Centered</IonSelectOption>
+            <IonSelectOption value="normal">Normal</IonSelectOption>
+          </IonSelect>
+        </IonItem>
 
         <IonListHeader>
           <IonLabel>Backup</IonLabel>
@@ -97,6 +129,8 @@ import {
   IonListHeader,
   IonPage,
   IonRange,
+  IonSelect,
+  IonSelectOption,
   IonTitle,
   IonToggle,
   IonToolbar,
@@ -109,8 +143,14 @@ import { cloudDownloadOutline, cloudUploadOutline } from 'ionicons/icons';
 import { exportNotes, importNotes } from '../notes';
 import {
   noteFontSize,
+  noteDisplayAlignment,
+  noteOrder,
+  showNoteDate,
   showNoteTitle,
   updateNoteFontSize,
+  updateNoteDisplayAlignment,
+  updateNoteOrder,
+  updateShowNoteDate,
   updateShowNoteTitle,
 } from '../noteSettings';
 
@@ -145,6 +185,40 @@ function changeFontSize(event: CustomEvent<{ value: number | { lower: number; up
 function changeTitleVisibility(event: CustomEvent<{ checked: boolean }>) {
   try {
     updateShowNoteTitle(event.detail.checked);
+  } catch (error) {
+    void showMessage(errorMessage(error), 'danger');
+  }
+}
+
+function changeDateVisibility(event: CustomEvent<{ checked: boolean }>) {
+  try {
+    updateShowNoteDate(event.detail.checked);
+  } catch (error) {
+    void showMessage(errorMessage(error), 'danger');
+  }
+}
+
+function changeNoteOrder(event: CustomEvent<{ value?: string }>) {
+  const value = event.detail.value;
+  if (value !== 'newest-first' && value !== 'oldest-first') {
+    return;
+  }
+
+  try {
+    updateNoteOrder(value);
+  } catch (error) {
+    void showMessage(errorMessage(error), 'danger');
+  }
+}
+
+function changeNoteDisplayAlignment(event: CustomEvent<{ value?: string }>) {
+  const value = event.detail.value;
+  if (value !== 'centered' && value !== 'normal') {
+    return;
+  }
+
+  try {
+    updateNoteDisplayAlignment(value);
   } catch (error) {
     void showMessage(errorMessage(error), 'danger');
   }

@@ -8,6 +8,8 @@
 - added dark/light theme support
 - added settings page with import/export
 - added note search by title, body, or both
+- added note creation dates, optional display dates, and configurable chronological order
+- added centered or normal note display alignment setting
 
 ## Version name 0.1.0
 

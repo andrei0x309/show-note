@@ -1,0 +1,18 @@
+appId: andrei0x309.ro.shownote
+---
+- launchApp
+- waitForAnimationToEnd
+- takeScreenshot: "01_home"
+
+- tapOn: "Search notes"
+- waitForAnimationToEnd
+- takeScreenshot: "02_search"
+
+- tapOn: "Show Note title 4"
+- waitForAnimationToEnd
+- takeScreenshot: "03_note"
+
+- back
+- tapOn: "Settings"
+- waitForAnimationToEnd
+- takeScreenshot: "04_settings"

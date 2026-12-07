@@ -22,7 +22,10 @@
             :aria-pressed="searchVisible"
             @click="toggleSearch"
           >
-            <IonIcon slot="icon-only" :icon="searchVisible ? closeOutline : searchOutline" />
+            <IonIcon
+              slot="icon-only"
+              :icon="searchVisible ? closeOutline : searchOutline"
+            />
           </IonButton>
           <IonButton aria-label="Settings" @click="openSettings">
             <IonIcon slot="icon-only" :icon="settingsOutline" />
@@ -87,6 +90,9 @@
         <IonItem v-for="note in filteredNotes" :key="note.id" class="note-item">
           <IonLabel class="ion-text-wrap">
             <h2>{{ note.title }}</h2>
+            <p class="note-date">
+              <time :datetime="note.createdAt">{{ formatNoteDate(note.createdAt) }}</time>
+            </p>
             <p class="note-preview">{{ note.message }}</p>
           </IonLabel>
           <IonButtons slot="end">
@@ -143,6 +149,8 @@ import {
 import { useRouter } from 'vue-router';
 import appIcon from '../../resources/icon.png';
 import { isDarkMode, toggleThemePreference } from '../theme';
+import { formatNoteDate } from '../noteDate';
+import { noteOrder } from '../noteSettings';
 import {
   addOutline,
   closeOutline,
@@ -166,13 +174,20 @@ const loadError = ref('');
 const searchVisible = ref(false);
 const searchQuery = ref('');
 const searchScope = ref<SearchScope>('both');
+const orderedNotes = computed(() => [...notes.value].sort((first, second) => {
+  const difference = Date.parse(first.createdAt) - Date.parse(second.createdAt);
+  if (difference !== 0) {
+    return noteOrder.value === 'newest-first' ? -difference : difference;
+  }
+  return first.id.localeCompare(second.id);
+}));
 const filteredNotes = computed(() => {
   const query = searchQuery.value.trim().toLowerCase();
   if (!query) {
-    return notes.value;
+    return orderedNotes.value;
   }
 
-  return notes.value.filter((note) => {
+  return orderedNotes.value.filter((note) => {
     const matchesTitle = note.title.toLowerCase().includes(query);
     const matchesBody = note.message.toLowerCase().includes(query);
     if (searchScope.value === 'title') {
@@ -291,7 +306,6 @@ async function removeNoteAndRefresh(note: Note) {
     await showMessage(messageFromError(error), 'danger');
   }
 }
-
 </script>
 
 <style scoped>
@@ -326,7 +340,13 @@ async function removeNoteAndRefresh(note: Note) {
 
 .note-item h2 {
   font-weight: 650;
-  margin-bottom: 6px;
+  margin-bottom: 2px;
+}
+
+.note-date {
+  color: var(--ion-color-medium);
+  font-size: 0.75rem;
+  margin: 0 0 6px;
 }
 
 .note-preview {
