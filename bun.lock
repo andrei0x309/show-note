@@ -12,8 +12,8 @@
         "@capacitor/filesystem": "^9.0.0",
         "@capacitor/share": "^9.0.2",
         "@ionic/storage": "^4.0.0",
-        "@ionic/vue": "^9.0.14",
-        "@ionic/vue-router": "^9.0.14",
+        "@ionic/vue": "^9.1.0",
+        "@ionic/vue-router": "^9.1.0",
         "vue": "^3.5.46",
         "vue-router": "^4.6.5",
       },
@@ -114,7 +114,7 @@
 
     "@ionic/cli-framework-output": ["@ionic/cli-framework-output@2.2.8", "", { "dependencies": { "@ionic/utils-terminal": "2.3.5", "debug": "^4.0.0", "tslib": "^2.0.1" } }, "sha512-TshtaFQsovB4NWRBydbNFawql6yul7d5bMiW1WYYf17hd99V6xdDdk3vtF51bw6sLkxON3bDQpWsnUc9/hVo3g=="],
 
-    "@ionic/core": ["@ionic/core@9.0.14", "", { "dependencies": { "@stencil/core": "^4.45.5", "ionicons": "^8.1.1", "tslib": "^2.1.0" } }, "sha512-l6ejZDw62pd+iIhLOJlTEss8fSCosLpvUP/JLPFrzZ8yvzxgwPdn/1njOCCapcvxp1+Jk8xCIxqEcPCiJiuCeg=="],
+    "@ionic/core": ["@ionic/core@9.1.1", "", { "dependencies": { "@stencil/core": "^4.45.5", "ionicons": "^8.1.1", "tslib": "^2.1.0" } }, "sha512-Co9n9Vezs7zEtxJmSIKMaKpBkNtmB7H3hpo7vohAl69GQBwha3WdBUBq24OphgxZngJ3m9hFUggDfu5FowuoVw=="],
 
     "@ionic/storage": ["@ionic/storage@4.0.0", "", { "dependencies": { "localforage": "^1.9.0" } }, "sha512-3N21P19Xk6cICLnSXZ3ilRqbSXAGSFeIF3HNqz+1kARcm0UFT/vwmZreaXtFyq437vvEWOfJ2enlj3JHLKS0FA=="],
 
@@ -132,9 +132,9 @@
 
     "@ionic/utils-terminal": ["@ionic/utils-terminal@2.3.5", "", { "dependencies": { "@types/slice-ansi": "^4.0.0", "debug": "^4.0.0", "signal-exit": "^3.0.3", "slice-ansi": "^4.0.0", "string-width": "^4.1.0", "strip-ansi": "^6.0.0", "tslib": "^2.0.1", "untildify": "^4.0.0", "wrap-ansi": "^7.0.0" } }, "sha512-3cKScz9Jx2/Pr9ijj1OzGlBDfcmx7OMVBt4+P1uRR0SSW4cm1/y3Mo4OY3lfkuaYifMNBW8Wz6lQHbs1bihr7A=="],
 
-    "@ionic/vue": ["@ionic/vue@9.0.14", "", { "dependencies": { "@ionic/core": "9.0.14", "@stencil/vue-output-target": "0.14.7", "ionicons": "^8.1.1" } }, "sha512-EW/CVbhzcEW4Rpp0rbb6mLlgSxkcrKkrVfcTK4y+y0cnQkulJjzfGotinrlZUzDLbwFSZ+oGo9u6MT+5y2p7xw=="],
+    "@ionic/vue": ["@ionic/vue@9.1.1", "", { "dependencies": { "@ionic/core": "9.1.1", "@stencil/vue-output-target": "0.15.2", "ionicons": "^8.1.1" } }, "sha512-J+LBwOZXH3XYsCJn7PGlRq79z9/KGprLcdLMNc1RDjHRmDrLo5HRAe2dEOpjlC5DDMPsmwOBpU0CTIInd5VDfQ=="],
 
-    "@ionic/vue-router": ["@ionic/vue-router@9.0.14", "", { "dependencies": { "@ionic/vue": "9.0.14" } }, "sha512-RFybWnPwbuXxs/go8IUhKedOt++Cjb4cZLs3mREYj26CupMv1Qbd9NxcGz5qMpOxfdEbP7j1CcoCwXzFNgjHeg=="],
+    "@ionic/vue-router": ["@ionic/vue-router@9.1.1", "", { "dependencies": { "@ionic/vue": "9.1.1" } }, "sha512-yAPPTC5mwATZC0N0ArhCM4zO3Fu1wBKJ/S18RsUo60XZDQfRsbxZ8o9GNXnetuUAMpdm1UcWC36o0Agw3rkE/g=="],
 
     "@isaacs/fs-minipass": ["@isaacs/fs-minipass@4.0.1", "", { "dependencies": { "minipass": "^7.0.4" } }, "sha512-wgm9Ehl2jpeqP3zw/7mo3kRHFp5MEDhqAdwy1fTGkHAwnkGOVsgpvQhL8B5n1qlb01jV3n/bI0ZfZp5lWA1k4w=="],
 
@@ -198,7 +198,7 @@
 
     "@stencil/core": ["@stencil/core@4.45.6", "", { "optionalDependencies": { "@rollup/rollup-darwin-arm64": "4.44.0", "@rollup/rollup-darwin-x64": "4.44.0", "@rollup/rollup-linux-arm64-gnu": "4.44.0", "@rollup/rollup-linux-arm64-musl": "4.44.0", "@rollup/rollup-linux-x64-gnu": "4.44.0", "@rollup/rollup-linux-x64-musl": "4.44.0", "@rollup/rollup-win32-arm64-msvc": "4.44.0", "@rollup/rollup-win32-x64-msvc": "4.44.0" }, "bin": { "stencil": "bin/stencil" } }, "sha512-nmg+4zTPOc691c4+ZJvjuGBghGWLS98H23CtHWrry9tWWhCzXIsXnB3qwNB3Mr1xJcTDNiWitMclW7jxD7H1+g=="],
 
-    "@stencil/vue-output-target": ["@stencil/vue-output-target@0.14.7", "", { "peerDependencies": { "@stencil/core": ">=2.0.0 || >=3 || >=4.0.0 || ^5.0.0 || >=5.0.0-beta.18", "vue": "^3.4.38", "vue-router": "^4.5.0 || ^5.0.0" }, "optionalPeers": ["@stencil/core", "vue-router"] }, "sha512-otE09Jzgd7+eRAApsvCsIIv+Yv+GakJrofd9gXA5dXbgIfK+nqWIMoYD4HlrXVKjI8KbUvPBuFdAQ8J3tqTVjg=="],
+    "@stencil/vue-output-target": ["@stencil/vue-output-target@0.15.2", "", { "peerDependencies": { "@stencil/core": ">=2.0.0 || >=3 || >=4.0.0 || ^5.0.0 || >=5.0.0-beta.18", "vue": "^3.4.38", "vue-router": "^4.5.0 || ^5.0.0" }, "optionalPeers": ["@stencil/core", "vue-router"] }, "sha512-q1C66Wl/qS6sXiWFAIglsFGlwwNjLcw+56jeR70g8PZyk7qXvzu3vdo4g7NGDL6FN03yc4+7CG/hqBrujUsrwg=="],
 
     "@trapezedev/gradle-parse": ["@trapezedev/gradle-parse@7.1.13", "", {}, "sha512-fWXhxfb/QiVRcCjypx9IWJ3r9XUJaBd68a71nmlWba0sM5lHjteZU1hACCoOo6ygRP9nAPTapyCrrOgtJIOL7A=="],
 
