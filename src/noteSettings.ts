@@ -19,7 +19,9 @@ function readFontSize(): number {
   }
 
   const value = Number(saved);
-  return Number.isInteger(value) && value >= minimumFontSize && value <= maximumFontSize
+  return Number.isInteger(value) &&
+    value >= minimumFontSize &&
+    value <= maximumFontSize
     ? value
     : defaultFontSize;
 }
@@ -33,18 +35,24 @@ function readShowDate(): boolean {
 }
 
 function readNoteOrder(): NoteOrder {
-  return localStorage.getItem(noteOrderKey) === 'oldest-first' ? 'oldest-first' : 'newest-first';
+  return localStorage.getItem(noteOrderKey) === 'oldest-first'
+    ? 'oldest-first'
+    : 'newest-first';
 }
 
 function readNoteDisplayAlignment(): NoteDisplayAlignment {
-  return localStorage.getItem(noteDisplayAlignmentKey) === 'normal' ? 'normal' : 'centered';
+  return localStorage.getItem(noteDisplayAlignmentKey) === 'normal'
+    ? 'normal'
+    : 'centered';
 }
 
 export const noteFontSize = ref(readFontSize());
 export const showNoteTitle = ref(readShowTitle());
 export const showNoteDate = ref(readShowDate());
 export const noteOrder = ref<NoteOrder>(readNoteOrder());
-export const noteDisplayAlignment = ref<NoteDisplayAlignment>(readNoteDisplayAlignment());
+export const noteDisplayAlignment = ref<NoteDisplayAlignment>(
+  readNoteDisplayAlignment(),
+);
 
 export function updateNoteFontSize(value: number) {
   if (

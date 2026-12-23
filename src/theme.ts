@@ -6,9 +6,10 @@ const storageKey = 'shownote-theme';
 const themePreference = ref<ThemePreference>('system');
 const systemPrefersDark = ref(false);
 
-export const isDarkMode = computed(() =>
-  themePreference.value === 'dark' ||
-  (themePreference.value === 'system' && systemPrefersDark.value),
+export const isDarkMode = computed(
+  () =>
+    themePreference.value === 'dark' ||
+    (themePreference.value === 'system' && systemPrefersDark.value),
 );
 
 export function initializeTheme() {

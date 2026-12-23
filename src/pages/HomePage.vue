@@ -123,7 +123,6 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue';
 import {
   alertController,
   IonButton,
@@ -146,11 +145,6 @@ import {
   onIonViewWillEnter,
   toastController,
 } from '@ionic/vue';
-import { useRouter } from 'vue-router';
-import appIcon from '../../resources/icon.png';
-import { isDarkMode, toggleThemePreference } from '../theme';
-import { formatNoteDate } from '../noteDate';
-import { noteOrder } from '../noteSettings';
 import {
   addOutline,
   closeOutline,
@@ -163,7 +157,13 @@ import {
   sunnyOutline,
   trashOutline,
 } from 'ionicons/icons';
-import { deleteNote as removeNote, listNotes, type Note } from '../notes';
+import { computed, ref } from 'vue';
+import { useRouter } from 'vue-router';
+import appIcon from '../../resources/icon.png';
+import { formatNoteDate } from '../noteDate';
+import { noteOrder } from '../noteSettings';
+import { listNotes, type Note, deleteNote as removeNote } from '../notes';
+import { isDarkMode, toggleThemePreference } from '../theme';
 
 type SearchScope = 'title' | 'body' | 'both';
 
@@ -174,13 +174,16 @@ const loadError = ref('');
 const searchVisible = ref(false);
 const searchQuery = ref('');
 const searchScope = ref<SearchScope>('both');
-const orderedNotes = computed(() => [...notes.value].sort((first, second) => {
-  const difference = Date.parse(first.createdAt) - Date.parse(second.createdAt);
-  if (difference !== 0) {
-    return noteOrder.value === 'newest-first' ? -difference : difference;
-  }
-  return first.id.localeCompare(second.id);
-}));
+const orderedNotes = computed(() =>
+  [...notes.value].sort((first, second) => {
+    const difference =
+      Date.parse(first.createdAt) - Date.parse(second.createdAt);
+    if (difference !== 0) {
+      return noteOrder.value === 'newest-first' ? -difference : difference;
+    }
+    return first.id.localeCompare(second.id);
+  }),
+);
 const filteredNotes = computed(() => {
   const query = searchQuery.value.trim().toLowerCase();
   if (!query) {
@@ -202,7 +205,10 @@ const filteredNotes = computed(() => {
 
 onIonViewWillEnter(loadNotes);
 
-async function showMessage(message: string, color: 'success' | 'danger' = 'success') {
+async function showMessage(
+  message: string,
+  color: 'success' | 'danger' = 'success',
+) {
   const toast = await toastController.create({
     message,
     duration: 2500,
@@ -213,7 +219,9 @@ async function showMessage(message: string, color: 'success' | 'danger' = 'succe
 }
 
 function messageFromError(error: unknown): string {
-  return error instanceof Error ? error.message : 'An unexpected error occurred.';
+  return error instanceof Error
+    ? error.message
+    : 'An unexpected error occurred.';
 }
 
 async function loadNotes() {

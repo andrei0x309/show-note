@@ -11,7 +11,7 @@ The terms used in this Privacy Policy have the same meanings as in our Terms and
 
 **Information Collection and Use**
 
-The application does not collect any personal information, or any kind of data, google might collect analytics that this app can not disable.
+The application does not collect, transmit, or share any personal information or usage data, and does not include any third-party analytics SDKs. Google Play may collect standard platform-level installation or crash diagnostics governed by Google's own privacy policy.
 
 **Log Data**
 
@@ -35,8 +35,8 @@ I do not knowingly collect personally identifiable information from children. I 
 
 I may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. I will notify you of any changes by posting the new Privacy Policy on this page.
 
-This policy is effective as of 2023-03-20
+This policy is effective as of 2026-12-23
 
 **Contact Us**
 
-If you have any questions or suggestions about my Privacy Policy, do not hesitate to contact me.
+If you have any questions or suggestions about this Privacy Policy, you can contact the developer via the support contact listed on the Google Play store page or through the project repository at https://github.com/andrei0x309/show-note

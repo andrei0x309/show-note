@@ -112,7 +112,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
+import { Capacitor } from '@capacitor/core';
+import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
+import { Share } from '@capacitor/share';
 import {
   IonBackButton,
   IonButtons,
@@ -136,27 +138,28 @@ import {
   IonToolbar,
   toastController,
 } from '@ionic/vue';
-import { Capacitor } from '@capacitor/core';
-import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
-import { Share } from '@capacitor/share';
 import { cloudDownloadOutline, cloudUploadOutline } from 'ionicons/icons';
-import { exportNotes, importNotes } from '../notes';
+import { ref } from 'vue';
 import {
-  noteFontSize,
   noteDisplayAlignment,
+  noteFontSize,
   noteOrder,
   showNoteDate,
   showNoteTitle,
-  updateNoteFontSize,
   updateNoteDisplayAlignment,
+  updateNoteFontSize,
   updateNoteOrder,
   updateShowNoteDate,
   updateShowNoteTitle,
 } from '../noteSettings';
+import { exportNotes, importNotes } from '../notes';
 
 const fileInput = ref<HTMLInputElement>();
 
-async function showMessage(message: string, color: 'success' | 'danger' = 'success') {
+async function showMessage(
+  message: string,
+  color: 'success' | 'danger' = 'success',
+) {
   const toast = await toastController.create({
     message,
     duration: 2500,
@@ -167,10 +170,14 @@ async function showMessage(message: string, color: 'success' | 'danger' = 'succe
 }
 
 function errorMessage(error: unknown): string {
-  return error instanceof Error ? error.message : 'An unexpected error occurred.';
+  return error instanceof Error
+    ? error.message
+    : 'An unexpected error occurred.';
 }
 
-function changeFontSize(event: CustomEvent<{ value: number | { lower: number; upper: number } }>) {
+function changeFontSize(
+  event: CustomEvent<{ value: number | { lower: number; upper: number } }>,
+) {
   if (typeof event.detail.value !== 'number') {
     return;
   }
@@ -244,7 +251,9 @@ async function exportBackup() {
         dialogTitle: 'Export notes',
       });
     } else {
-      const url = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
+      const url = URL.createObjectURL(
+        new Blob([data], { type: 'application/json' }),
+      );
       const link = document.createElement('a');
       link.href = url;
       link.download = fileName;

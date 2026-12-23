@@ -31,7 +31,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
+import { Capacitor } from '@capacitor/core';
+import { KeepAwake } from '@capacitor-community/keep-awake';
 import {
   IonBackButton,
   IonButtons,
@@ -45,10 +46,8 @@ import {
   onIonViewWillLeave,
   toastController,
 } from '@ionic/vue';
-import { Capacitor } from '@capacitor/core';
+import { ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { KeepAwake } from '@capacitor-community/keep-awake';
-import { getNote, type Note } from '../notes';
 import { formatNoteDate } from '../noteDate';
 import {
   noteDisplayAlignment,
@@ -56,6 +55,7 @@ import {
   showNoteDate,
   showNoteTitle,
 } from '../noteSettings';
+import { getNote, type Note } from '../notes';
 
 const route = useRoute();
 const router = useRouter();
@@ -93,13 +93,20 @@ async function keepScreenAwake() {
   try {
     await KeepAwake.keepAwake();
   } catch (error) {
-    await showMessage(`Could not keep the screen awake: ${errorMessage(error)}`, 'danger');
+    await showMessage(
+      `Could not keep the screen awake: ${errorMessage(error)}`,
+      'danger',
+    );
   }
 }
 
 async function stopKeepingScreenAwake() {
   const request = awakeRequest;
   awakeRequest = undefined;
+  if (!Capacitor.isNativePlatform()) {
+    return;
+  }
+
   if (!request) {
     return;
   }
@@ -108,7 +115,10 @@ async function stopKeepingScreenAwake() {
   try {
     await KeepAwake.allowSleep();
   } catch (error) {
-    await showMessage(`Could not restore normal screen sleep: ${errorMessage(error)}`, 'danger');
+    await showMessage(
+      `Could not restore normal screen sleep: ${errorMessage(error)}`,
+      'danger',
+    );
   }
 }
 
@@ -122,7 +132,9 @@ async function showMessage(messageText: string, color: 'success' | 'danger') {
 }
 
 function errorMessage(error: unknown): string {
-  return error instanceof Error ? error.message : 'An unexpected error occurred.';
+  return error instanceof Error
+    ? error.message
+    : 'An unexpected error occurred.';
 }
 </script>
 

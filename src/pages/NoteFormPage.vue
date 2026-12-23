@@ -46,7 +46,6 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue';
 import {
   IonBackButton,
   IonButton,
@@ -62,6 +61,7 @@ import {
   onIonViewWillEnter,
   toastController,
 } from '@ionic/vue';
+import { computed, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { createNote, getNote, updateNote } from '../notes';
 
@@ -103,7 +103,9 @@ async function showMessage(messageText: string, color: 'success' | 'danger') {
 }
 
 function errorMessage(error: unknown): string {
-  return error instanceof Error ? error.message : 'An unexpected error occurred.';
+  return error instanceof Error
+    ? error.message
+    : 'An unexpected error occurred.';
 }
 
 async function goHome() {

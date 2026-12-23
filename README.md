@@ -1,44 +1,116 @@
 # Show Note
 
-![Logo ](/resources/icon-small.png)
+<p align="center">
+  <img src="resources/icon-small.png" alt="Show Note icon" width="84" />
+</p>
 
-Show Note is an Ionic Vue app packaged for Android with Capacitor.
+**Show Note** is a lightweight, offline-first utility app for Android that stores notes locally on your device and keeps your screen awake while displaying them—ideal for showing tickets, addresses, Wi-Fi passwords, pickup codes, or reminders without the screen timing out.
 
-Open a note with **Show** to keep the **screen awake**; leaving that page restores normal screen sleep.
+Built with **Ionic 9**, **Vue 3**, and **Capacitor 9**.
 
-Notes are stored **on-device**.
+---
 
-## Development
+## Features
+
+- **Keep Screen Awake**: Opening a note with **Show** prevents the device screen from sleeping; navigating away automatically restores normal screen sleep.
+- **100% Offline & Private**: All notes and preferences are stored locally on your device (`IndexedDB` / `localStorage`) with zero network permissions or tracking.
+- **Instant Search**: Filter notes from the home screen by **Title**, **Body**, or **Both**.
+- **Customizable Note Display**:
+  - Adjust display font size (`16 px` – `64 px`)
+  - Toggle note title and creation date visibility on the display screen
+  - Switch between **Centered** and **Normal** (top-aligned) text layouts
+- **Flexible Sorting & Themes**: Sort notes newest-first or oldest-first, and follow your system theme or toggle **Light / Dark** mode manually.
+- **JSON Backup & Restore**: Export your notes as a JSON file via the Android share sheet and import backups with automatic ID collision handling.
+
+---
+
+## Tech Stack
+
+- **Frontend**: Vue 3, Vue Router, TypeScript, Ionic Vue 9
+- **Native Runtime**: Capacitor 9 (`@capacitor/app`, `@capacitor/filesystem`, `@capacitor/share`, `@capacitor-community/keep-awake`)
+- **Storage**: `@ionic/storage` (`IndexedDB` with `localStorage` fallback)
+- **Tooling & Automation**: Vite, Bun, Maestro (UI testing & screenshot capture), `appshots`
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- [Bun](https://bun.sh) (`>= 1.4`)
+- Android Studio & Android SDK (**Compile SDK 37**, **Target SDK 36**, **Min SDK 26**)
+- JDK 21+
+
+### Installation & Web Development
 
 ```sh
 bun install
 bun run dev
+```
+
+Build and type-check the web bundle:
+
+```sh
 bun run build
 ```
 
-## Android
+---
 
-The Android project uses the existing application ID, `andrei0x309.ro.shownote`, targets Android API 36, and compiles against API 37 for the current AndroidX dependencies. Build the web app and synchronize its assets and plugins with:
+## Android Build & Release
+
+Build the web assets and sync them into the Android project:
 
 ```sh
 bun run android:sync
+```
+
+Create a debug APK (`android/app/build/outputs/apk/debug/app-debug.apk`):
+
+```sh
 bun run android:build:debug
+```
+
+Open the project in Android Studio to generate a signed release APK or Android App Bundle (`.aab`):
+
+```sh
 bun run android:open
 ```
 
-`bun run android:build:debug` builds and synchronizes the web app, then creates the debug APK at `android/app/build/outputs/apk/debug/app-debug.apk`. Android SDK Platform 37 is required for compilation; the packaged app targets API 36. Configure the existing Play signing key in Android Studio before publishing the generated release bundle.
+Publish a tagged GitHub release with the signed release APK (`android/app/build/outputs/apk/release/app-release.apk`) and latest `CHANGELOG.md` notes via GitHub CLI:
 
-## Note backups
+```sh
+bun run release
+```
 
-Search notes from the home screen by title, body, or both. Notes show their creation date in the list and are ordered newest first by default; change the order in Settings. Settings also lets you choose whether to show the creation date when displaying a note (off by default), adjust the displayed note text size, choose centered (default) or normal note display alignment, hide note titles, and import or export JSON backups. Imports merge notes; when an imported note ID already exists, the imported copy is assigned a new ID. Settings includes information about the app and a link to other projects.
+---
 
-## App icon and theme
+## Assets & Store Screenshots
 
-Replace `resources/icon.png` with the square app icon source, then run `bun run assets:android` to regenerate the Android launcher and splash assets. The app follows the device's light/dark setting by default; use the sun/moon button in the header to choose the other theme. That choice is saved on the device.
+Regenerate Android adaptive launcher icons and splash screens from `resources/icon.png`:
 
-## Privacy Policy
+```sh
+bun run assets:android
+```
 
-[PRIVACY_POLICY.md](PRIVACY_POLICY.md)
+Capture raw emulator screenshots via Maestro and frame them for Google Play (`phoneScreenshots`, `sevenInchScreenshots`, `tenInchScreenshots`):
+
+```sh
+bun run screenshots
+```
+
+Re-frame existing raw screenshots without launching an emulator:
+
+```sh
+bun run screenshots:only-frames
+```
+
+---
+
+## Privacy
+
+Show Note does not collect, transmit, or share any personal data. See [PRIVACY_POLICY.md](PRIVACY_POLICY.md) for full details.
+
+---
 
 ## Demo
 

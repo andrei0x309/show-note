@@ -1,30 +1,31 @@
-import { frameScreenshot } from "appshots";
-import { createCanvas, loadImage } from "canvas";
-import { mkdir, rm, writeFile } from "node:fs/promises";
+//@ts-nocheck
+import { mkdir, rm, writeFile } from 'node:fs/promises';
+import { frameScreenshot } from 'appshots';
+import { createCanvas, loadImage } from 'canvas';
 
 // ==========================================
 // 1. MARKETING HEADLINES PER SCREENSHOT
 // ==========================================
 const SLIDES = [
   {
-    file: "01_home.png",
-    title: "Your Notes, Ready to Show",
-    subtitle: "Custom chronological order built your way",
+    file: '01_home.png',
+    title: 'Your Notes, Ready to Show',
+    subtitle: 'Custom chronological order built your way',
   },
   {
-    file: "02_search.png",
-    title: "Find Any Note in Seconds",
-    subtitle: "Instant search when you need it most",
+    file: '02_search.png',
+    title: 'Find Any Note in Seconds',
+    subtitle: 'Instant search when you need it most',
   },
   {
-    file: "03_note.png",
-    title: "Keeps Your Screen Awake",
-    subtitle: "Show notes with custom text size & alignment",
+    file: '03_note.png',
+    title: 'Keeps Your Screen Awake',
+    subtitle: 'Show notes with custom text size & alignment',
   },
   {
-    file: "04_settings.png",
-    title: "Customize & Back Up Easily",
-    subtitle: "Import, export & personalize your display",
+    file: '04_settings.png',
+    title: 'Customize & Back Up Easily',
+    subtitle: 'Import, export & personalize your display',
   },
 ];
 
@@ -33,24 +34,24 @@ const SLIDES = [
 // ==========================================
 const TARGETS = [
   {
-    folder: "phoneScreenshots",
-    device: "android-phone", // 1080 x 1920
+    folder: 'phoneScreenshots',
+    device: 'android-phone', // 1080 x 1920
     padding: 0.05,
     titleSize: 0.058,
     subtitleSize: 0.03,
     trimMiddleGapPx: 190, // Slices out excess gap between subtitle and phone bezel
   },
   {
-    folder: "sevenInchScreenshots",
-    device: "android-tablet-10",
+    folder: 'sevenInchScreenshots',
+    device: 'android-tablet-10',
     padding: 0.1,
     titleSize: 0.065,
     subtitleSize: 0.032,
     trimMiddleGapPx: 0,
   },
   {
-    folder: "tenInchScreenshots",
-    device: "android-tablet-10",
+    folder: 'tenInchScreenshots',
+    device: 'android-tablet-10',
     padding: 0.1,
     titleSize: 0.065,
     subtitleSize: 0.032,
@@ -58,10 +59,13 @@ const TARGETS = [
   },
 ];
 
-const BACKGROUND = "linear-gradient(135deg, #0f172a, #312e81)";
+const BACKGROUND = 'linear-gradient(135deg, #0f172a, #312e81)';
 
 // Uses @napi-rs/canvas (already loaded by appshots) to avoid Windows sharp+canvas DLL conflict
-async function tightenPhoneSpacing(pngBuffer: Buffer, cutHeight: number): Promise<Buffer> {
+async function tightenPhoneSpacing(
+  pngBuffer: Buffer,
+  cutHeight: number,
+): Promise<Buffer> {
   if (cutHeight <= 0) return pngBuffer;
 
   const img = await loadImage(pngBuffer);
@@ -71,7 +75,7 @@ async function tightenPhoneSpacing(pngBuffer: Buffer, cutHeight: number): Promis
   const newHeight = height - cutHeight;
 
   const canvas = createCanvas(width, newHeight);
-  const ctx = canvas.getContext("2d");
+  const ctx = canvas.getContext('2d');
 
   // Draw top header (0 .. cutY)
   ctx.drawImage(img, 0, 0, width, cutY, 0, 0, width, cutY);
@@ -85,10 +89,10 @@ async function tightenPhoneSpacing(pngBuffer: Buffer, cutHeight: number): Promis
     0,
     cutY,
     width,
-    height - (cutY + cutHeight)
+    height - (cutY + cutHeight),
   );
 
-  return canvas.toBuffer("image/png");
+  return canvas.toBuffer('image/png');
 }
 
 export async function frameAllScreenshots() {
@@ -117,7 +121,7 @@ export async function frameAllScreenshots() {
         subtitle: slide.subtitle,
         options: {
           background: BACKGROUND,
-          textPosition: "top",
+          textPosition: 'top',
           autoFitTitle: true,
           titleSize: target.titleSize,
           subtitleSize: target.subtitleSize,
@@ -131,12 +135,14 @@ export async function frameAllScreenshots() {
     }
   }
 
-  console.log("\n🎉 All framed Play Store screenshots saved to ./screenshots/framed/");
+  console.log(
+    '\n🎉 All framed Play Store screenshots saved to ./screenshots/framed/',
+  );
 }
 
 if (import.meta.main) {
   frameAllScreenshots().catch((err) => {
-    console.error("❌ Error:", err.message || err);
+    console.error('❌ Error:', err.message || err);
     process.exit(1);
   });
 }

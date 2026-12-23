@@ -105,7 +105,9 @@ function importedNotes(value: unknown): Note[] {
       !candidate.title.trim() ||
       !candidate.message.trim()
     ) {
-      throw new Error('The backup contains a note with missing or invalid fields.');
+      throw new Error(
+        'The backup contains a note with missing or invalid fields.',
+      );
     }
     return {
       id: candidate.id,
@@ -120,7 +122,9 @@ function importedNotes(value: unknown): Note[] {
 
 export async function listNotes(): Promise<Note[]> {
   const storage = await openStorage();
-  const keys = (await storage.keys()).filter((key) => key.startsWith(noteKeyPrefix));
+  const keys = (await storage.keys()).filter((key) =>
+    key.startsWith(noteKeyPrefix),
+  );
   const entries: { key: string; note: unknown }[] = await Promise.all(
     keys.map(async (key) => ({ key, note: await storage.get(key) })),
   );
@@ -134,7 +138,10 @@ export async function listNotes(): Promise<Note[]> {
     if (!isNoteRecord(note)) {
       throw new Error(`Saved note data for "${entry.key}" is invalid.`);
     }
-    const normalizedNote = normalizeNote(note, new Date(migrationTime - index).toISOString());
+    const normalizedNote = normalizeNote(
+      note,
+      new Date(migrationTime - index).toISOString(),
+    );
     if (normalizedNote.createdAt !== note.createdAt) {
       await storage.set(`${noteKeyPrefix}${normalizedNote.id}`, normalizedNote);
     }
@@ -156,13 +163,21 @@ export async function getNote(id: string): Promise<Note> {
   return normalizedNote;
 }
 
-export async function createNote(title: string, message: string): Promise<Note> {
+export async function createNote(
+  title: string,
+  message: string,
+): Promise<Note> {
   const storage = await openStorage();
   let id = createId();
   while (await storage.get(`${noteKeyPrefix}${id}`)) {
     id = createId();
   }
-  const note: Note = { id, title, message, createdAt: new Date().toISOString() };
+  const note: Note = {
+    id,
+    title,
+    message,
+    createdAt: new Date().toISOString(),
+  };
   await storage.set(`${noteKeyPrefix}${note.id}`, note);
   return note;
 }
@@ -176,7 +191,9 @@ export async function updateNote(note: Omit<Note, 'createdAt'>): Promise<void> {
   }
   await storage.set(key, {
     ...note,
-    createdAt: isValidDate(current.createdAt) ? current.createdAt : new Date().toISOString(),
+    createdAt: isValidDate(current.createdAt)
+      ? current.createdAt
+      : new Date().toISOString(),
   });
 }
 

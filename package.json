@@ -10,6 +10,8 @@
     "dev": "vite --host 0.0.0.0",
     "build": "vue-tsc --noEmit && vite build",
     "preview": "vite preview",
+    "lint": "biome lint .",
+    "format": "biome format --write .",
     "release": "bun run ./scripts/ts/gh-release-apk.ts",
     "screenshots": "bun run ./scripts/ts/maestro-screenshots.ts",
     "screenshots:only-frames": "./scripts/ts/frame-screenshots.ts",
@@ -32,6 +34,7 @@
     "vue-router": "^4.6.5"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
     "@capacitor/assets": "^4.0.0",
     "@capacitor/cli": "^9.0.0",
     "@vitejs/plugin-vue": "^6.0.11",

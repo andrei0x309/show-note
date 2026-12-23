@@ -37,4 +37,6 @@ Thumbs.db
 UserInterfaceState.xcuserstate
 /.project
 
+android/app/release/
+
 project-context.txt
