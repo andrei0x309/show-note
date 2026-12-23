@@ -221,13 +221,12 @@ export async function importNotes(value: unknown): Promise<number> {
   const imported = new Set<string>();
 
   for (const note of incoming) {
-    let id = note.id;
-    while (existing.has(id) || imported.has(id)) {
-      id = createId();
+    if (existing.has(note.id) || imported.has(note.id)) {
+      continue;
     }
-    imported.add(id);
-    await storage.set(`${noteKeyPrefix}${id}`, { ...note, id });
+    imported.add(note.id);
+    await storage.set(`${noteKeyPrefix}${note.id}`, note);
   }
 
-  return incoming.length;
+  return imported.size;
 }

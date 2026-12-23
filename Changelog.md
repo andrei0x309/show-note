@@ -1,6 +1,6 @@
 # Changelog
 
-## Version name 2.0.0
+## Version name 2.0.1
 
 - migrated to latest Capacitor & Ionic, changed framework to Vue
 - reworked UI
@@ -10,6 +10,7 @@
 - added note search by title, body, or both
 - added note creation dates, optional display dates, and configurable chronological order
 - added centered or normal note display alignment setting
+- changed the import behavior
 
 ## Version name 0.1.0
 

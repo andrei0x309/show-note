@@ -159,7 +159,7 @@ import {
 } from 'ionicons/icons';
 import { computed, ref } from 'vue';
 import { useRouter } from 'vue-router';
-import appIcon from '../../resources/icon.png';
+import appIcon from '../../resources/icon-small.png';
 import { formatNoteDate } from '../noteDate';
 import { noteOrder } from '../noteSettings';
 import { listNotes, type Note, deleteNote as removeNote } from '../notes';

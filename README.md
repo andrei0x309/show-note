@@ -20,7 +20,7 @@ Built with **Ionic 9**, **Vue 3**, and **Capacitor 9**.
   - Toggle note title and creation date visibility on the display screen
   - Switch between **Centered** and **Normal** (top-aligned) text layouts
 - **Flexible Sorting & Themes**: Sort notes newest-first or oldest-first, and follow your system theme or toggle **Light / Dark** mode manually.
-- **JSON Backup & Restore**: Export your notes as a JSON file via the Android share sheet and import backups with automatic ID collision handling.
+- **JSON Backup & Restore**: Export your notes as a JSON file via the Android share sheet and import backups (updating existing notes with matching IDs and adding new ones).
 
 ---
 

@@ -1,6 +1,6 @@
 {
   "name": "@andrei0x309.ro/show-note",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "author": "andrei0x309",
   "homepage": "https://flashsoft.eu",
   "private": true,
@@ -15,7 +15,7 @@
     "release": "bun run ./scripts/ts/gh-release-apk.ts",
     "screenshots": "bun run ./scripts/ts/maestro-screenshots.ts",
     "screenshots:only-frames": "./scripts/ts/frame-screenshots.ts",
-    "assets:android": "capacitor-assets generate --android --assetPath resources --iconBackgroundColor=#000000 --iconBackgroundColorDark=#000000 --splashBackgroundColor=#000000 --splashBackgroundColorDark=#000000",
+    "assets:android": "capacitor-assets generate --android --assetPath resources --iconBackgroundColor=#1f1f1f --iconBackgroundColorDark=#1f1f1f --splashBackgroundColor=#1f1f1f --splashBackgroundColorDark=#1f1f1f",
     "android:sync": "bun run build && cap sync android",
     "android:build:debug": "bun run android:sync && cd android && cmd /c gradlew.bat assembleDebug",
     "android:open": "cap open android"

@@ -6,7 +6,7 @@ import { $ } from 'bun';
 // ==========================================
 const CONFIG = {
   buildGradlePath: './android/app/build.gradle',
-  releaseApkPath: './android/app/build/outputs/apk/release/app-release.apk',
+  releaseApkPath: './android/app/release/app-release.apk',
   changelogPath: './CHANGELOG.md',
 };
 

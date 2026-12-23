@@ -158,7 +158,7 @@ const fileInput = ref<HTMLInputElement>();
 
 async function showMessage(
   message: string,
-  color: 'success' | 'danger' = 'success',
+  color: 'success' | 'warning' | 'danger' = 'success',
 ) {
   const toast = await toastController.create({
     message,
@@ -280,7 +280,11 @@ async function importBackup(event: Event) {
   try {
     const value: unknown = JSON.parse(await file.text());
     const count = await importNotes(value);
-    await showMessage(`${count} note${count === 1 ? '' : 's'} imported.`);
+    if (count === 0) {
+      await showMessage('No new notes in this backup.', 'warning');
+    } else {
+      await showMessage(`${count} note${count === 1 ? '' : 's'} imported.`);
+    }
   } catch (error) {
     await showMessage(errorMessage(error), 'danger');
   } finally {
