@@ -3,7 +3,7 @@
     <IonHeader>
       <IonToolbar>
         <IonButtons slot="start">
-          <IonBackButton default-href="/" />
+          <IonBackButton default-href="/" aria-label="back" />
         </IonButtons>
         <IonTitle>Show Note</IonTitle>
       </IonToolbar>

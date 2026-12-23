@@ -147,7 +147,7 @@ import {
   toastController,
 } from '@ionic/vue';
 import { useRouter } from 'vue-router';
-import appIcon from '../../resources/icon.png';
+import appIcon from '../../resources/icon-small.png';
 import { isDarkMode, toggleThemePreference } from '../theme';
 import { formatNoteDate } from '../noteDate';
 import { noteOrder } from '../noteSettings';

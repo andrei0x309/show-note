@@ -1,18 +1,33 @@
 appId: andrei0x309.ro.shownote
 ---
 - launchApp
+- extendedWaitUntil:
+    visible: "Show Note title 4"
+    timeout: 10000
 - waitForAnimationToEnd
 - takeScreenshot: "01_home"
 
 - tapOn: "Search notes"
+- extendedWaitUntil:
+    visible: "Show Note title 4"
+    timeout: 5000
 - waitForAnimationToEnd
 - takeScreenshot: "02_search"
 
 - tapOn: "Show Note title 4"
+- extendedWaitUntil:
+    visible: "back"
+    timeout: 5000
 - waitForAnimationToEnd
 - takeScreenshot: "03_note"
 
 - back
+- extendedWaitUntil:
+    visible: "Settings"
+    timeout: 5000
 - tapOn: "Settings"
+- extendedWaitUntil:
+    visible: "Note text size" 
+    timeout: 5000
 - waitForAnimationToEnd
 - takeScreenshot: "04_settings"

@@ -13,9 +13,9 @@
     "release": "bun run ./scripts/ts/gh-release-apk.ts",
     "screenshots": "bun run ./scripts/ts/maestro-screenshots.ts",
     "screenshots:only-frames": "./scripts/ts/frame-screenshots.ts",
-    "assets:android": "capacitor-assets generate --android --assetPath resources --iconBackgroundColor=#000000 --iconBackgroundColorDark=#000000 --splashBackgroundColor=#000000 --splashBackgroundColorDark=#000000",
+    "assets:android": "capacitor-assets generate --android --assetPath resources --iconBackgroundColor=#303031 --iconBackgroundColorDark=#303031 --splashBackgroundColor=#303031 --splashBackgroundColorDark=#303031",
     "android:sync": "bun run build && cap sync android",
-    "android:build:debug": "bun run android:sync && cd android && cmd /c gradlew.bat assembleDebug",
+    "android:build:debug": "bun run android:sync && cd android && cmd /c \"set ANDROID_PREFS_ROOT=&& gradlew.bat assembleDebug\"",
     "android:open": "cap open android"
   },
   "dependencies": {
